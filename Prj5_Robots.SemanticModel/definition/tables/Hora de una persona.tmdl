@@ -1,0 +1,23 @@
+/// Supuesto: lo que cuesta una hora de trabajo. 26,42 € es la media de España en el tercer trimestre de 2026 (INE).
+table 'Hora de una persona'
+	lineageTag: 1ce2afd4-aba0-539e-800c-d2132e074c26
+
+	column 'Euros por hora'
+		dataType: double
+		formatString: #,0.00 "€"
+		lineageTag: 07c447f6-cd7b-5a27-98c2-8c826d510005
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Euros por hora]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Hora de una persona' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 1600, 4400, 2 ), "Euros por hora", DIVIDE ( [Value], 100 ) )
+

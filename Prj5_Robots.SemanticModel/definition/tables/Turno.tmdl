@@ -1,0 +1,35 @@
+/// Los turnos de la nave. El sábado se trabaja por la mañana y por la tarde.
+table Turno
+	lineageTag: cfcc24ce-7a4c-5ff7-bc74-9f85b5ba4008
+
+	column Turno
+		dataType: string
+		lineageTag: 5a840ce3-6c84-5539-8144-4904bcf61f90
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Turno]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e2f05ca8-a56c-59c7-b562-a6bc4ff8e4cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = User
+
+	partition Turno = calculated
+		mode: import
+		source =
+				DATATABLE ( "Turno", STRING, "Orden", INTEGER, {
+					{ "Mañana", 1 },
+					{ "Tarde", 2 },
+					{ "Noche", 3 },
+					{ "Sábado", 4 }
+				} )
+

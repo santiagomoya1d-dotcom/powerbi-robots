@@ -1,0 +1,23 @@
+/// Supuesto: mantenimiento de los robots al año, en tanto por ciento de su precio.
+table Mantenimiento
+	lineageTag: b60757e6-63fe-5190-91c3-20b1304dbabc
+
+	column 'Porcentaje al año'
+		dataType: int64
+		formatString: 0 "%"
+		lineageTag: 0d875a8a-0f3f-5b2c-b883-f9fdfbee4516
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Porcentaje al año]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Mantenimiento = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 5, 40, 1 ), "Porcentaje al año", [Value] )
+

@@ -1,0 +1,3 @@
+// Lo que se ve en el teléfono sin desplazar, tras una acción. node mira_movil.mjs <consulta> <salida.png> [js] …
+import { abre } from './navega.mjs'; import { sirve } from './mira.mjs';
+const a = process.argv.slice(2), s = await sirve(), n = await abre(); try { for (let i = 0; i < a.length; i += 3) { const p = await n.pagina(390, 844, 1.5, true); await p.ve((process.env.PAGINA || s.url + 'panel.html') + '?' + a[i]); await p.hasta('window.listo===1'); if (a[i + 2] && a[i + 2] !== '-') console.log(await p.di(a[i + 2])); await new Promise((r) => setTimeout(r, 700)); await p.foto(a[i + 1]); console.log(a[i], p.consola.join(' | ') || 'sin avisos'); } } finally { await n.cierra(); s.cierra(); }

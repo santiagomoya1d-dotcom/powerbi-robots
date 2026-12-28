@@ -1,0 +1,137 @@
+/// Los meses, de enero de 2025 a noviembre de 2026, con los robots que había en la nave en cada uno.
+table Calendario
+	lineageTag: 89f289bf-36b4-59aa-bf0b-0755d115814d
+
+	column Periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b52a9fc-18f1-5982-9ce8-9f5a0a1a48e4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Periodo]
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		formatString: mmmm yyyy
+		lineageTag: c5962a37-c224-5cb8-8aa1-21ead0dc4406
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		annotation SummarizationSetBy = User
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 3114a446-a4e4-5190-a806-490071d05adc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = User
+
+	column 'Número de mes'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b87f2b21-dc73-55e7-95c7-7beb56bb85d6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Número de mes]
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		lineageTag: 6b182b65-7412-5556-abf2-0c1264b070a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: 'Número de mes'
+
+		annotation SummarizationSetBy = User
+
+	column 'Mes corto'
+		dataType: string
+		lineageTag: 570c80fa-6c18-5461-8f27-6ea946dcd4f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes corto]
+		sortByColumn: 'Número de mes'
+
+		annotation SummarizationSetBy = User
+
+	column 'Mes y año'
+		dataType: string
+		lineageTag: bed7164a-6004-5cfb-ad49-f8b62b634344
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes y año]
+		sortByColumn: Periodo
+
+		annotation SummarizationSetBy = User
+
+	column Robots
+		dataType: int64
+		formatString: 0
+		lineageTag: b25599ab-4ec2-5886-bc47-97644d44093b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Robots]
+
+		annotation SummarizationSetBy = User
+
+	column 'Mes del proyecto'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eb6f2364-c4ca-58a4-8d47-05eb3799a4f3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes del proyecto]
+
+		annotation SummarizationSetBy = User
+
+	column 'Con robots'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79901a70-f38e-511b-84e5-b5ecc5e36334
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Con robots]
+
+		annotation SummarizationSetBy = User
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				DATATABLE ( "Periodo", INTEGER, "Fecha", DATETIME, "Año", INTEGER, "Número de mes", INTEGER, "Mes", STRING, "Mes corto", STRING, "Mes y año", STRING, "Robots", INTEGER, "Mes del proyecto", INTEGER, "Con robots", INTEGER, {
+					{ 202501, "2025-01-01", 2025, 1, "enero", "ene", "ene 2025", 0, BLANK (), 0 },
+					{ 202502, "2025-02-01", 2025, 2, "febrero", "feb", "feb 2025", 0, BLANK (), 0 },
+					{ 202503, "2025-03-01", 2025, 3, "marzo", "mar", "mar 2025", 0, BLANK (), 1 },
+					{ 202504, "2025-04-01", 2025, 4, "abril", "abr", "abr 2025", 0, BLANK (), 1 },
+					{ 202505, "2025-05-01", 2025, 5, "mayo", "may", "may 2025", 0, BLANK (), 1 },
+					{ 202506, "2025-06-01", 2025, 6, "junio", "jun", "jun 2025", 0, BLANK (), 1 },
+					{ 202507, "2025-07-01", 2025, 7, "julio", "jul", "jul 2025", 0, BLANK (), 1 },
+					{ 202508, "2025-08-01", 2025, 8, "agosto", "ago", "ago 2025", 0, BLANK (), 1 },
+					{ 202509, "2025-09-01", 2025, 9, "septiembre", "sep", "sep 2025", 0, BLANK (), 1 },
+					{ 202510, "2025-10-01", 2025, 10, "octubre", "oct", "oct 2025", 0, BLANK (), 1 },
+					{ 202511, "2025-11-01", 2025, 11, "noviembre", "nov", "nov 2025", 0, BLANK (), 1 },
+					{ 202512, "2025-12-01", 2025, 12, "diciembre", "dic", "dic 2025", 0, BLANK (), 0 },
+					{ 202601, "2026-01-01", 2026, 1, "enero", "ene", "ene 2026", 0, BLANK (), 0 },
+					{ 202602, "2026-02-01", 2026, 2, "febrero", "feb", "feb 2026", 0, BLANK (), 0 },
+					{ 202603, "2026-03-01", 2026, 3, "marzo", "mar", "mar 2026", 8, 1, 1 },
+					{ 202604, "2026-04-01", 2026, 4, "abril", "abr", "abr 2026", 14, 2, 1 },
+					{ 202605, "2026-05-01", 2026, 5, "mayo", "may", "may 2026", 20, 3, 1 },
+					{ 202606, "2026-06-01", 2026, 6, "junio", "jun", "jun 2026", 20, 4, 1 },
+					{ 202607, "2026-07-01", 2026, 7, "julio", "jul", "jul 2026", 20, 5, 1 },
+					{ 202608, "2026-08-01", 2026, 8, "agosto", "ago", "ago 2026", 20, 6, 1 },
+					{ 202609, "2026-09-01", 2026, 9, "septiembre", "sep", "sep 2026", 20, 7, 1 },
+					{ 202610, "2026-10-01", 2026, 10, "octubre", "oct", "oct 2026", 20, 8, 1 },
+					{ 202611, "2026-11-01", 2026, 11, "noviembre", "nov", "nov 2026", 20, 9, 1 }
+				} )
+

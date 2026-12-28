@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "resumenFiltros"
+    },
+    {
+      "name": "resumenDatos"
+    },
+    {
+      "name": "resumenCerrar"
+    },
+    {
+      "name": "resumenCon20"
+    },
+    {
+      "name": "resumenDesde"
+    },
+    {
+      "name": "resumenQuitar"
+    },
+    {
+      "name": "robotsFiltros"
+    },
+    {
+      "name": "robotsDatos"
+    },
+    {
+      "name": "robotsCerrar"
+    },
+    {
+      "name": "robotsCon20"
+    },
+    {
+      "name": "robotsDesde"
+    },
+    {
+      "name": "robotsQuitar"
+    },
+    {
+      "name": "horasFiltros"
+    },
+    {
+      "name": "horasDatos"
+    },
+    {
+      "name": "horasCerrar"
+    },
+    {
+      "name": "horasCon20"
+    },
+    {
+      "name": "horasDesde"
+    },
+    {
+      "name": "horasQuitar"
+    },
+    {
+      "name": "rentabilidadFiltros"
+    },
+    {
+      "name": "rentabilidadDatos"
+    },
+    {
+      "name": "rentabilidadCerrar"
+    },
+    {
+      "name": "rentabilidadPartida"
+    },
+    {
+      "name": "verR07"
+    }
+  ]
+}

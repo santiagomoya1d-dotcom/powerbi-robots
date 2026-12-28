@@ -1,0 +1,20 @@
+# Power BI: configuración local de cada equipo. La caché de datos (.pbi/cache.abf, 0,3 MB) sí va:
+# así el informe se abre con datos sin tener que actualizar.
+**/.pbi/localSettings.json
+
+# Diseños descartados
+Prj5_Robots/viejo/
+
+# Restos de dibujar la escena
+Prj5_Robots/escena/perfil-*/
+Prj5_Robots/escena/imagenes/*.log
+Prj5_Robots/escena/imagenes/prueba.png
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

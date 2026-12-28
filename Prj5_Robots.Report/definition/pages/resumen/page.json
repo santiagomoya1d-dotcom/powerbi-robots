@@ -1,0 +1,785 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "resumen",
+  "displayName": "Resumen",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "costeMes",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "escena",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "estudio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "horasMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "kpiCoste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "kpiPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "kpiPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "ritmo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costeMes",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "costeMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "escena",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "estudio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "horasMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "kpiCoste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "kpiPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "kpiPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "ritmo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dineroMini",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "costeMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "estudio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "horasMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "kpiCoste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "kpiPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "kpiPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "ritmo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "costeMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "escena",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "horasMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "kpiCoste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "kpiPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "kpiPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "ritmo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "estudio",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "costeMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "escena",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "estudio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "kpiCoste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "kpiPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "kpiPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "ritmo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horasMes",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "costeMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "horasMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "ritmo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "costeMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "escena",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "estudio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "horasMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "kpiCoste",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "kpiPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "kpiPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ritmo",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "turno",
+      "target": "dec1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "turno",
+      "target": "dec2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "turno",
+      "target": "dec3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "turno",
+      "target": "dineroMini",
+      "type": "NoFilter"
+    },
+    {
+      "source": "turno",
+      "target": "kpiRecuperado",
+      "type": "NoFilter"
+    }
+  ]
+}

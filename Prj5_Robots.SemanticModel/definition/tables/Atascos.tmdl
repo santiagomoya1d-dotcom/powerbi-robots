@@ -1,0 +1,90 @@
+/// Minutos de robot parado en cada zona de la nave, por mes, turno y hora del día. Datos ficticios.
+table Atascos
+	lineageTag: 5acda08c-14bf-5ed6-a80d-334846a24c17
+
+	column Periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 04618007-b6f5-52b4-9ad7-81ea1c4f7618
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = User
+
+	column Turno
+		dataType: string
+		lineageTag: c20eb725-0423-517f-a42f-c933754cbcf3
+		summarizeBy: none
+		sourceColumn: Turno
+
+		annotation SummarizationSetBy = User
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: e8266603-f0ef-5eda-bed1-07ebf6d8ec0b
+		summarizeBy: none
+		sourceColumn: Hora
+
+		annotation SummarizationSetBy = User
+
+	column Zona
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8a49c317-4732-53fe-ba4e-b9ef0512aaa9
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas activas'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 77ea30c0-5a25-5705-ab96-59c773eb4441
+		summarizeBy: none
+		sourceColumn: Horas activas
+
+		annotation SummarizationSetBy = User
+
+	column 'Minutos parados'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5f1a5200-6910-5d04-b0ff-945609f57a6c
+		summarizeBy: none
+		sourceColumn: Minutos parados
+
+		annotation SummarizationSetBy = User
+
+	column Atascos
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2763ad3d-c3fa-540e-8457-dfcb6a64923a
+		summarizeBy: none
+		sourceColumn: Atascos
+
+		annotation SummarizationSetBy = User
+
+	column Líneas
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fe8b379a-b43a-5b2a-9674-849a44c45562
+		summarizeBy: none
+		sourceColumn: Líneas
+
+		annotation SummarizationSetBy = User
+
+	partition Atascos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "atascos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Periodo", "Turno", "Hora", "Zona", "Horas activas", "Minutos parados", "Atascos", "Líneas"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Periodo", Int64.Type}, {"Turno", type text}, {"Hora", Int64.Type}, {"Zona", Int64.Type}, {"Horas activas", type number}, {"Minutos parados", type number}, {"Atascos", type number}, {"Líneas", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

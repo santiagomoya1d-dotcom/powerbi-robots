@@ -1,0 +1,35 @@
+/// Pedidos por hora que calculó el estudio con cada número de robots y seis personas.
+table Curva
+	lineageTag: e88b21f4-ea0e-5e4b-aa6a-a9572c44d2ef
+
+	column Robots
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dfc8310-4600-59f6-8297-a74eed18b4e8
+		summarizeBy: none
+		sourceColumn: Robots
+
+		annotation SummarizationSetBy = User
+
+	column 'Pedidos por hora calculados'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: ef8e338a-306e-5de5-8332-d61a24e1599d
+		summarizeBy: none
+		sourceColumn: Pedidos por hora calculados
+
+		annotation SummarizationSetBy = User
+
+	partition Curva = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "curva.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Robots", "Pedidos por hora calculados"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Robots", Int64.Type}, {"Pedidos por hora calculados", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

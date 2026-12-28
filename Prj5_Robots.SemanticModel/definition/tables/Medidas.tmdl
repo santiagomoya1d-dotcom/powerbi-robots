@@ -1,0 +1,1583 @@
+/// Las medidas del informe
+table Medidas
+	lineageTag: 471f1330-4e89-5b72-9356-a7dcdbafad00
+
+	/// Pedidos servidos.
+	measure Pedidos = SUM ( Registro[Pedidos] )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: 92619b8b-59ca-5d8b-8edb-c4286f2a987c
+
+	/// Turnos trabajados.
+	measure 'Número de turnos' = COUNTROWS ( Registro )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: d08d357f-f0b1-5d0d-8fca-35b534ef610d
+
+	/// Horas trabajadas por el equipo: seis personas por turno y ocho horas cada una.
+	measure 'Horas de persona' = 48 * COUNTROWS ( Registro )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: c1a2900f-7fca-55cd-8d1e-bcf4f66a0f8c
+
+	/// Pedidos que saca la nave en una hora con pedidos por hacer.
+	measure 'Pedidos por hora' = DIVIDE ( SUM ( Registro[Pedidos] ), SUM ( Registro[Horas activas] ) )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: 0de2816c-917b-5f7b-88ac-0b8698aa7d54
+
+	/// Pedidos entre todas las horas pagadas del equipo.
+	measure 'Pedidos por persona y hora' = DIVIDE ( [Pedidos], [Horas de persona] )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: f9ebec07-ec08-5589-ba7c-d4ee2bc446ac
+
+	/// Lo que anda cada persona en un turno, según las cámaras.
+	measure 'Kilómetros por persona y turno' = DIVIDE ( SUM ( Registro[Kilómetros] ), 6 * COUNTROWS ( Registro ) )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: bc85b1b7-a80e-588f-898a-5ae84c9fe48a
+
+	/// De cada hora de una persona, los minutos que pasa andando.
+	measure 'Minutos andando' = 10 * DIVIDE ( SUM ( Registro[Horas andando] ), SUM ( Registro[Horas activas] ) )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: 164ed91f-2646-5e17-a59e-a87ec6e998cf
+
+	/// De cada hora de una persona, los minutos que pasa cogiendo artículos.
+	measure 'Minutos cogiendo artículos' = 10 * DIVIDE ( SUM ( Registro[Horas cogiendo] ), SUM ( Registro[Horas activas] ) )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: 794abcf4-59dd-5161-885f-0a3c01f89aa5
+
+	/// El resto de la hora de una persona.
+	measure 'Minutos en el puesto o esperando' = IF ( NOT ISBLANK ( [Minutos andando] ), MAX ( 0, 60 - [Minutos andando] - [Minutos cogiendo artículos] ) )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: b748be35-a749-55cb-b109-79ad62ca3afc
+
+	/// Horas que los robots han pasado moviendo pedidos, sin contar esperas ni atascos.
+	measure 'Horas trabajadas por los robots' = SUM ( Registro[Horas de robot trabajando] )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: b9edc926-7c1b-5045-b17f-fdb02948a06f
+
+	/// Parte de los pedidos que sale el mismo día que entra. No depende del turno.
+	measure 'Servidos el mismo día' =
+			DIVIDE (
+			    SUMX ( 'Pedidos por día', MAX ( 0, 'Pedidos por día'[Pedidos que entran] - 'Pedidos por día'[Pedidos que quedan] ) ),
+			    SUM ( 'Pedidos por día'[Pedidos que entran] )
+			)
+		formatString: 0.0 %
+		displayFolder: 1 La nave
+		lineageTag: 03cd9afe-7863-5c4c-88a3-79dfb072b257
+
+	/// Supuesto elegido en el menú de Rentabilidad.
+	measure 'Precio de la hora' = SELECTEDVALUE ( 'Hora de una persona'[Euros por hora], 26.42 )
+		formatString: #,0.00 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 357d2145-a1a4-5a62-94b3-bc3e18652537
+
+	/// Supuesto elegido en el menú de Rentabilidad: tanto por ciento del precio, al año.
+	measure 'Mantenimiento elegido' = SELECTEDVALUE ( Mantenimiento[Porcentaje al año], 20 )
+		formatString: 0
+		displayFolder: 2 El dinero
+		lineageTag: 3b608145-6d60-5ec3-85c4-1a84b3781878
+
+	/// Supuesto elegido en el menú de Rentabilidad: años que duran los robots.
+	measure 'Vida elegida' = SELECTEDVALUE ( 'Años de vida'[Años], 5 )
+		formatString: 0
+		displayFolder: 2 El dinero
+		lineageTag: f013b76c-ddbd-5b84-a79c-79a7812c5d92
+
+	/// Supuesto elegido en el menú de Rentabilidad: lo que crecen los pedidos cada año.
+	measure 'Crecimiento elegido' = SELECTEDVALUE ( Crecimiento[Crecimiento al año], 7 )
+		formatString: 0
+		displayFolder: 2 El dinero
+		lineageTag: 286ae8b6-c958-5000-aa58-d79c9f059337
+
+	/// Lo que el estudio presupuestó.
+	measure Presupuesto = SUM ( 'Inversión'[Presupuesto] )
+		formatString: #,0
+		displayFolder: 2 El dinero
+		lineageTag: 51b9bee7-01b0-5930-8cfe-4441978fec6a
+
+	/// Lo que costó de verdad.
+	measure Gastado = SUM ( 'Inversión'[Gastado] )
+		formatString: #,0
+		displayFolder: 2 El dinero
+		lineageTag: 2a8d972c-6245-5278-bd83-b1773423ee74
+
+	/// Todo lo que costó la implantación.
+	measure 'Inversión total' = CALCULATE ( [Gastado], REMOVEFILTERS ( 'Inversión' ) )
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 28735178-065f-5100-b71d-e135078f17f4
+
+	/// Horas de persona que costaba cada pedido antes de los robots. Es la vara con la que se mide el ahorro.
+	measure 'Horas por pedido en 2025' = CALCULATE ( DIVIDE ( [Horas de persona], [Pedidos] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Turno ), Calendario[Año] = 2025 )
+		formatString: 0.0000
+		displayFolder: 2 El dinero
+		lineageTag: 889937ec-415d-5bd1-9185-f85b1e3e1e8c
+
+	/// Horas que esos pedidos habrían necesitado al ritmo de 2025, menos las trabajadas. Cuenta todos los turnos y puede ser negativa.
+	measure 'Horas evitadas' =
+			VAR _antes = [Horas por pedido en 2025]
+			RETURN
+			    SUMX (
+			        FILTER ( Calendario, Calendario[Robots] > 0 ),
+			        CALCULATE ( [Pedidos] * _antes - [Horas de persona], REMOVEFILTERS ( Turno ) )
+			    )
+		formatString: #,0
+		isHidden
+		displayFolder: 2 El dinero
+		lineageTag: b1aa5f84-fc47-5148-ac2e-27fd8f06d849
+
+	/// Horas de persona ahorradas desde que hay robots, contando todos los turnos.
+	measure 'Horas ahorradas' = IF ( NOT ISBLANK ( [Horas evitadas] ), MAX ( 0, [Horas evitadas] ) )
+		formatString: #,0
+		displayFolder: 2 El dinero
+		lineageTag: 1ff5ae0b-484a-5ac3-a827-8ce0a581febb
+
+	/// Las horas ahorradas, en dinero.
+	measure 'Ahorro en horas' = [Horas evitadas] * [Precio de la hora]
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 5000034d-7c33-5ac8-b740-a9c90caf4007
+
+	/// Mantenimiento de los robots, más 500 € al mes por las cámaras y 150 € por la luz (supuestos).
+	measure 'Gasto de los robots' =
+			VAR _mantiene = [Mantenimiento elegido]
+			RETURN
+			    SUMX (
+			        FILTER ( Calendario, Calendario[Robots] > 0 ),
+			        Calendario[Robots] * 30000 * _mantiene / 1200 + 500 + 150
+			    )
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 885dd644-34f4-5f82-87f1-7f322b1f5d08
+
+	/// Ahorro en horas menos lo que cuesta mantener los robots.
+	measure 'Ahorro neto' = [Ahorro en horas] - [Gasto de los robots]
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 8677e8c0-fad9-5d3b-a722-87453826a902
+
+	/// Ahorro neto de un mes normal: la media de los seis con los 20 robots, de junio a noviembre de 2026.
+	measure 'Neto medio' = CALCULATE ( [Ahorro neto], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 4 ) / 6
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: cbc12496-fca9-5c15-adcd-7aa7e5340fed
+
+	/// Sirve para repartir el coste de los robots entre los turnos.
+	measure 'Horas de robots presentes' = SUMX ( Registro, Registro[Robots en servicio] * Registro[Horas activas] )
+		formatString: #,0
+		isHidden
+		displayFolder: 2 El dinero
+		lineageTag: c3a5f8c3-e484-5c67-96ba-60486106cff6
+
+	/// Mantenimiento y parte de la inversión que toca cada mes, repartidos entre los turnos según las horas de robot.
+	measure 'Coste de los robots' =
+			VAR _mantiene = [Mantenimiento elegido]
+			VAR _cuota = [Inversión total] / [Vida elegida] / 12
+			RETURN
+			    SUMX (
+			        FILTER ( Calendario, Calendario[Robots] > 0 ),
+			        ( Calendario[Robots] * 30000 * _mantiene / 1200 + 650 + _cuota )
+			            * DIVIDE ( [Horas de robots presentes], CALCULATE ( [Horas de robots presentes], REMOVEFILTERS ( Turno ) ) )
+			    )
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: c9e296d0-8af3-5c9b-b0d7-8817e3a48e33
+
+	/// Lo que cuesta el equipo por cada pedido.
+	measure 'Coste de personas por pedido' = DIVIDE ( [Horas de persona] * [Precio de la hora], [Pedidos] )
+		formatString: #,0.00 "€"
+		displayFolder: 2 El dinero
+		lineageTag: c0c94660-21d5-5b6d-9a55-8943eb41384d
+
+	/// Lo que cuestan los robots por cada pedido, con la inversión repartida en sus años de vida.
+	measure 'Coste de robots por pedido' = DIVIDE ( [Coste de los robots], [Pedidos] )
+		formatString: #,0.00 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 8e66d3af-18ac-5bf9-a67a-0c4cb994b180
+
+	/// Personas y robots.
+	measure 'Coste por pedido' = IF ( [Pedidos] > 0, [Coste de personas por pedido] + [Coste de robots por pedido] )
+		formatString: #,0.00 "€"
+		displayFolder: 2 El dinero
+		lineageTag: f6d5dd98-7a8c-5001-9be1-e2dccb73dcdc
+
+	/// Dinero acumulado desde la compra: hasta noviembre de 2026, lo real; después, lo de un mes normal.
+	measure 'Dinero acumulado' =
+			VAR _k = MAX ( Caja[Mes] )
+			VAR _neto =
+			    CALCULATE ( [Ahorro neto], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 1 && Calendario[Mes del proyecto] <= _k )
+			RETURN
+			    IF ( NOT ISBLANK ( _k ), _neto - [Inversión total] + MAX ( 0, _k - 9 ) * [Neto medio] )
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: b80c198e-ca8a-5335-a1e7-4b608c45848a
+
+	/// Meses desde febrero de 2026 hasta recuperar la inversión. En blanco, si no se recupera nunca.
+	measure 'Meses hasta recuperar' =
+			VAR _hoy = CALCULATE ( [Dinero acumulado], REMOVEFILTERS ( Caja ), Caja[Mes] = 9 )
+			VAR _mes = [Neto medio]
+			RETURN
+			    IF (
+			        _hoy >= 0,
+			        MINX ( FILTER ( ALL ( Caja ), Caja[Mes] >= 1 && Caja[Mes] <= 9 && [Dinero acumulado] >= 0 ), Caja[Mes] ),
+			        IF ( _mes > 0, 9 + ROUNDUP ( - _hoy / _mes, 0 ) )
+			    )
+		formatString: 0
+		displayFolder: 2 El dinero
+		lineageTag: 1d885b10-cd48-50fc-9fdc-200a62315ea9
+
+	/// Lo ahorrado desde la compra hasta el último mes elegido.
+	measure Recuperado =
+			VAR _hasta = MAX ( Calendario[Mes del proyecto] )
+			RETURN
+			    CALCULATE ( [Ahorro neto], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 1 && Calendario[Mes del proyecto] <= _hasta )
+		formatString: #,0 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 01b3baf1-203f-535a-8038-d15b7b722bcb
+
+	/// Lo que queda a los 60 meses, después de pagar la inversión.
+	measure 'Resultado a cinco años' = CALCULATE ( [Dinero acumulado], REMOVEFILTERS ( Caja ), Caja[Mes] = 60 )
+		formatString: +#,0 €;−#,0 €;0 €
+		displayFolder: 2 El dinero
+		lineageTag: 02304f6f-6853-59dd-af88-099835c19f4a
+
+	/// Rentabilidad anual de la inversión a cinco años (tasa interna de retorno).
+	measure TIR =
+			VAR _inversion = [Inversión total]
+			VAR _mes = [Neto medio]
+			VAR _netos =
+			    SELECTCOLUMNS ( FILTER ( ALL ( Calendario ), Calendario[Mes del proyecto] >= 1 ), "@k", Calendario[Mes del proyecto], "@n", [Ahorro neto] )
+			VAR _tasas =
+			    ADDCOLUMNS (
+			        SELECTCOLUMNS ( GENERATESERIES ( -90, 300 ), "@r", [Value] / 100 ),
+			        "@van",
+			            VAR _q = POWER ( 1 + [@r], - 1 / 12 )
+			            RETURN
+			                SUMX ( _netos, [@n] * POWER ( _q, [@k] ) ) - _inversion
+			                    + _mes * IF ( [@r] = 0, 51, POWER ( _q, 10 ) * ( 1 - POWER ( _q, 51 ) ) / ( 1 - _q ) )
+			    )
+			VAR _r = MAXX ( FILTER ( _tasas, [@van] > 0 ), [@r] )
+			VAR _a = MAXX ( FILTER ( _tasas, ROUND ( 100 * ( [@r] - _r ), 0 ) = 0 ), [@van] )
+			VAR _b = MAXX ( FILTER ( _tasas, ROUND ( 100 * ( [@r] - _r ), 0 ) = 1 ), [@van] )
+			RETURN
+			    IF ( NOT ISBLANK ( _r ) && _r < 3, _r + 0.01 * DIVIDE ( _a, _a - _b ) )
+		formatString: 0.0 %
+		displayFolder: 2 El dinero
+		lineageTag: 238d31d5-402f-59ff-a3a3-e26d54ad6bae
+
+	/// Ahorro, gastos e inversión a uno, tres y cinco años. El total es el resultado.
+	measure 'Resultado por plazo' =
+			VAR _n = MAX ( Plazos[Meses] )
+			VAR _ahorro =
+			    CALCULATE ( [Ahorro en horas], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 1 )
+			        + ( _n - 9 ) * CALCULATE ( [Ahorro en horas], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 4 ) / 6
+			VAR _gasto =
+			    CALCULATE ( [Gasto de los robots], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 1 )
+			        + ( _n - 9 ) * CALCULATE ( [Gasto de los robots], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 4 ) / 6
+			VAR _inversion = [Inversión total]
+			RETURN
+			    IF ( ISINSCOPE ( Conceptos[Concepto] ), SWITCH ( MAX ( Conceptos[Orden] ), 1, _ahorro, 2, - _gasto, 3, - _inversion ), _ahorro - _gasto - _inversion )
+		formatString: #,0;−#,0;0
+		displayFolder: 2 El dinero
+		lineageTag: 51c090d8-8055-5bd0-b1a7-523374ff2e4b
+
+	/// En la fila del resultado, verde si queda dinero y rojo si aún no se ha recuperado.
+	measure 'Color del resultado' = IF ( ISINSCOPE ( Conceptos[Concepto] ), "#15211E", IF ( [Resultado por plazo] < 0, "#A3261D", "#00684F" ) )
+		isHidden
+		displayFolder: 2 El dinero
+		lineageTag: 1a2603b6-de1a-5031-8b0c-02cf4b061969
+
+	/// Lo gastado de más o de menos en cada partida.
+	measure 'Diferencia con el presupuesto' = [Gastado] - [Presupuesto]
+		formatString: +#,0;−#,0;0
+		displayFolder: 2 El dinero
+		lineageTag: 33f66027-b440-5180-a26d-2404e1af54f0
+
+	/// Punto de color de la tabla de la inversión.
+	measure 'Semáforo de la inversión' = IF ( NOT ISBLANK ( [Gastado] ), "●" )
+		displayFolder: 2 El dinero
+		lineageTag: 5b81953e-475c-5d47-bfa7-1cce0c6f5847
+
+	/// Verde si no se pasó del presupuesto, ámbar si se pasó y rojo si fue más de un 10 %.
+	measure 'Color de la inversión' = VAR _q = DIVIDE ( [Gastado], [Presupuesto] ) RETURN IF ( _q > 1.1, "#E0392E", IF ( _q > 1, "#F8A408", "#0DA97A" ) )
+		isHidden
+		displayFolder: 2 El dinero
+		lineageTag: cc8019e4-82a5-500f-9fb5-cbf5903cc932
+
+	/// Ritmo que calculó el estudio con los robots que había cada día.
+	measure 'Pedidos por hora del estudio' =
+			CALCULATE (
+			    DIVIDE ( SUM ( Estudio[Pedidos previstos] ), SUMX ( Estudio, DIVIDE ( Estudio[Pedidos previstos], RELATED ( Curva[Pedidos por hora calculados] ) ) ) ),
+			    Calendario[Robots] > 0
+			)
+		formatString: #,0
+		displayFolder: 3 El estudio
+		lineageTag: f0cf69d7-98ab-561f-8452-07ceec12beb0
+
+	/// Lo que el estudio esperaba de cada robot.
+	measure 'Pedidos por robot y hora del estudio' =
+			CALCULATE (
+			    DIVIDE ( SUM ( Estudio[Pedidos previstos] ), SUMX ( Estudio, DIVIDE ( Estudio[Pedidos previstos] * Estudio[Robots], RELATED ( Curva[Pedidos por hora calculados] ) ) ) ),
+			    Calendario[Robots] > 0
+			)
+		formatString: #,0.0
+		displayFolder: 3 El estudio
+		lineageTag: 2fd9fcbe-3b0d-55bb-a18a-af16b7284683
+
+	/// Horas de persona que preveía el estudio.
+	measure 'Horas de persona del estudio' = CALCULATE ( 48 * SUM ( Estudio[Turnos previstos] ), Calendario[Robots] > 0 )
+		formatString: #,0
+		displayFolder: 3 El estudio
+		lineageTag: cb9f056b-c802-54bf-a732-2abf650d8dcf
+
+	/// Inversión que preveía el estudio.
+	measure 'Presupuesto total' = CALCULATE ( [Presupuesto], REMOVEFILTERS ( 'Inversión' ) )
+		formatString: #,0 "€"
+		displayFolder: 3 El estudio
+		lineageTag: 4ed0cf83-a4f6-5241-a70f-7a1ee2c9ed3d
+
+	/// El ahorro neto que preveía el estudio.
+	measure 'Ahorro neto del estudio' =
+			VAR _antes = [Horas por pedido en 2025]
+			VAR _hora = [Precio de la hora]
+			RETURN
+			    SUMX (
+			        FILTER ( Calendario, Calendario[Robots] > 0 ),
+			        CALCULATE ( SUM ( Estudio[Pedidos previstos] ) * _antes - 48 * SUM ( Estudio[Turnos previstos] ) ) * _hora
+			    ) - [Gasto de los robots]
+		formatString: #,0 "€"
+		displayFolder: 3 El estudio
+		lineageTag: 1cd6f450-f56a-5cde-b80c-5f804afe0544
+
+	/// Ahorro neto de un mes normal, según el estudio.
+	measure 'Neto medio del estudio' = CALCULATE ( [Ahorro neto del estudio], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 4 ) / 6
+		formatString: #,0 "€"
+		displayFolder: 3 El estudio
+		lineageTag: b94a506b-6839-5b11-af78-1e5d95ad2ce5
+
+	/// Coste de cada pedido que preveía el estudio, con personas y robots.
+	measure 'Coste por pedido del estudio' =
+			VAR _hora = [Precio de la hora]
+			VAR _cuota = [Presupuesto total] / [Vida elegida] / 12
+			VAR _meses = COUNTROWS ( FILTER ( Calendario, Calendario[Robots] > 0 ) )
+			RETURN
+			    DIVIDE (
+			        [Horas de persona del estudio] * _hora + [Gasto de los robots] + _cuota * _meses,
+			        CALCULATE ( SUM ( Estudio[Pedidos previstos] ), Calendario[Robots] > 0 )
+			    )
+		formatString: #,0.00 "€"
+		displayFolder: 3 El estudio
+		lineageTag: 419b23b7-df89-55da-be32-2177a6a83e0c
+
+	/// Dinero acumulado que preveía el estudio.
+	measure 'Dinero según el estudio' =
+			VAR _k = MAX ( Caja[Mes] )
+			VAR _neto =
+			    CALCULATE ( [Ahorro neto del estudio], REMOVEFILTERS ( Calendario ), Calendario[Mes del proyecto] >= 1 && Calendario[Mes del proyecto] <= _k )
+			RETURN
+			    IF ( NOT ISBLANK ( _k ), _neto - [Presupuesto total] + MAX ( 0, _k - 9 ) * [Neto medio del estudio] )
+		formatString: #,0 "€"
+		displayFolder: 3 El estudio
+		lineageTag: ca05a0fa-3ec6-5b4e-8fa5-5feb17239cb9
+
+	/// Meses que el estudio decía que haría falta para recuperar la inversión.
+	measure 'Meses hasta recuperar del estudio' =
+			VAR _hoy = CALCULATE ( [Dinero según el estudio], REMOVEFILTERS ( Caja ), Caja[Mes] = 9 )
+			VAR _mes = [Neto medio del estudio]
+			RETURN
+			    IF (
+			        _hoy >= 0,
+			        MINX ( FILTER ( ALL ( Caja ), Caja[Mes] >= 1 && Caja[Mes] <= 9 && [Dinero según el estudio] >= 0 ), Caja[Mes] ),
+			        IF ( _mes > 0, 9 + ROUNDUP ( - _hoy / _mes, 0 ) )
+			    )
+		formatString: 0
+		displayFolder: 3 El estudio
+		lineageTag: 84c90465-c69b-56c5-b974-c04c72310db2
+
+	/// Columna «Estudio» de la tabla de Resumen.
+	measure 'Según el estudio' =
+			VAR _i = SELECTEDVALUE ( Comparativa[Orden] )
+			RETURN
+			    SWITCH (
+			        _i,
+			        1, VAR _v = [Pedidos por hora del estudio] RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ),
+			        2, VAR _v = [Horas de persona del estudio] RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ),
+			        3, VAR _v = [Coste por pedido del estudio] RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0.00", "es-ES" ), "-", "−" ) ) & " €",
+			        4, VAR _v = [Presupuesto total] RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ) & " €",
+			        5, VAR _v = AVERAGEX ( FILTER ( Calendario, Calendario[Robots] > 0 ), [Ahorro neto del estudio] ) RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ) & " €",
+			        6, VAR _m = [Meses hasta recuperar del estudio] RETURN IF ( ISBLANK ( _m ), "nunca", VAR _f = EDATE ( DATE ( 2026, 2, 1 ), _m ) RETURN MID ( "enefebmarabrmayjunjulagosepoctnovdic", 3 * MONTH ( _f ) - 2, 3 ) & " " & YEAR ( _f ) )
+			    )
+		displayFolder: 3 El estudio
+		lineageTag: 6dd30054-4d0b-5961-b841-26b34004557a
+
+	/// Columna «Real» de la tabla de Resumen. Cuenta todos los turnos.
+	measure 'Lo que ha pasado' =
+			VAR _i = SELECTEDVALUE ( Comparativa[Orden] )
+			RETURN
+			    SWITCH (
+			        _i,
+			        1, VAR _v = CALCULATE ( [Pedidos por hora], REMOVEFILTERS ( Turno ), Calendario[Año] = 2026 ) RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ),
+			        2, VAR _v = CALCULATE ( [Horas de persona], REMOVEFILTERS ( Turno ), Calendario[Robots] > 0 ) RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ),
+			        3, VAR _v = CALCULATE ( [Coste por pedido], REMOVEFILTERS ( Turno ), Calendario[Robots] > 0 ) RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0.00", "es-ES" ), "-", "−" ) ) & " €",
+			        4, VAR _v = [Inversión total] RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ) & " €",
+			        5, VAR _v = AVERAGEX ( FILTER ( Calendario, Calendario[Robots] > 0 ), [Ahorro neto] ) RETURN IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ) & " €",
+			        6, VAR _m = [Meses hasta recuperar] RETURN IF ( ISBLANK ( _m ), "nunca", VAR _f = EDATE ( DATE ( 2026, 2, 1 ), _m ) RETURN MID ( "enefebmarabrmayjunjulagosepoctnovdic", 3 * MONTH ( _f ) - 2, 3 ) & " " & YEAR ( _f ) )
+			    )
+		displayFolder: 3 El estudio
+		lineageTag: 1c951d56-9d93-5a17-a16f-d94f478070ec
+
+	/// Lo real frente al estudio: en tanto por uno y, en la última fila, en meses.
+	measure 'Diferencia numérica' =
+			VAR _i = SELECTEDVALUE ( Comparativa[Orden] )
+			RETURN
+			    SWITCH (
+			        _i,
+			        1, DIVIDE ( CALCULATE ( [Pedidos por hora], REMOVEFILTERS ( Turno ), Calendario[Año] = 2026 ), [Pedidos por hora del estudio] ) - 1,
+			        2, DIVIDE ( CALCULATE ( [Horas de persona], REMOVEFILTERS ( Turno ), Calendario[Robots] > 0 ), [Horas de persona del estudio] ) - 1,
+			        3, DIVIDE ( CALCULATE ( [Coste por pedido], REMOVEFILTERS ( Turno ), Calendario[Robots] > 0 ), [Coste por pedido del estudio] ) - 1,
+			        4, DIVIDE ( [Inversión total], [Presupuesto total] ) - 1,
+			        5,
+			            VAR _e = AVERAGEX ( FILTER ( Calendario, Calendario[Robots] > 0 ), [Ahorro neto del estudio] )
+			            RETURN IF ( _e > 0, AVERAGEX ( FILTER ( Calendario, Calendario[Robots] > 0 ), [Ahorro neto] ) / _e - 1 ),
+			        6,
+			            VAR _r = [Meses hasta recuperar]
+			            VAR _e = [Meses hasta recuperar del estudio]
+			            RETURN IF ( NOT ISBLANK ( _r ) && NOT ISBLANK ( _e ), _r - _e )
+			    )
+		isHidden
+		displayFolder: 3 El estudio
+		lineageTag: 163c4e1f-f5f8-52a4-b7c4-80b935bf8152
+
+	/// Columna «Diferencia» de la tabla de Resumen.
+	measure Diferencia =
+			VAR _i = SELECTEDVALUE ( Comparativa[Orden] )
+			VAR _d = [Diferencia numérica]
+			VAR _signo = IF ( _d > 0, "+", IF ( _d < 0, "−", "" ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _d ),
+			        "–",
+			        IF (
+			            _i = 6,
+			            IF ( _d = 0, "igual", _signo & ABS ( _d ) & IF ( ABS ( _d ) = 1, " mes", " meses" ) ),
+			            _signo & FORMAT ( 100 * ABS ( _d ), "#,0.0", "es-ES" ) & " %"
+			        )
+			    )
+		displayFolder: 3 El estudio
+		lineageTag: f2227b00-6d69-550d-b839-ea7c89609f01
+
+	/// Punto de color de la tabla de Resumen.
+	measure 'Semáforo del estudio' = IF ( NOT ISBLANK ( SELECTEDVALUE ( Comparativa[Orden] ) ), "●" )
+		displayFolder: 3 El estudio
+		lineageTag: 8cbe173a-aaae-580b-a27b-9b41dd445b88
+
+	/// Verde si va como decía el estudio o mejor, ámbar si se queda más de un 3 % corto y rojo si pasa del 10 %.
+	measure 'Color de la diferencia' =
+			VAR _i = SELECTEDVALUE ( Comparativa[Orden] )
+			VAR _d = [Diferencia numérica]
+			VAR _peor = SWITCH ( _i, 1, - _d, 5, - _d, 6, _d / 40, _d )
+			RETURN
+			    IF ( _peor > 0.1, "#E0392E", IF ( _peor > 0.03, "#F8A408", "#0DA97A" ) )
+		isHidden
+		displayFolder: 3 El estudio
+		lineageTag: 2f02c238-6dc3-5c6e-aba7-cd197fe573e9
+
+	/// Horas de robot moviendo pedidos.
+	measure 'Horas trabajando' = SUM ( 'Registro de robots'[Horas trabajando] )
+		formatString: #,0
+		displayFolder: 4 Los robots
+		lineageTag: 2b4a09d6-508d-5731-85ee-ef48b7393b39
+
+	/// Horas de robot parado hasta que llega una persona a ponerle el artículo.
+	measure 'Horas esperando' = SUM ( 'Registro de robots'[Horas esperando] )
+		formatString: #,0
+		displayFolder: 4 Los robots
+		lineageTag: 50af9644-2e7a-5f07-a006-2d7cdbe5d713
+
+	/// Horas de robot parado porque otro le corta el paso.
+	measure 'Horas atascado' = SUM ( 'Registro de robots'[Horas atascado] )
+		formatString: #,0
+		displayFolder: 4 Los robots
+		lineageTag: 957ff1ee-250d-5628-9c06-49e622e46aba
+
+	/// Horas de los turnos a los que el robot ha faltado.
+	measure 'Horas averiado' = 8 * ( SUM ( 'Registro de robots'[Turnos previstos] ) - SUM ( 'Registro de robots'[Turnos en servicio] ) )
+		formatString: #,0
+		displayFolder: 4 Los robots
+		lineageTag: 32833eba-225b-5db8-ae25-0f6baafac66c
+
+	/// Horas de robot en la nave: trabajando, esperando o atascado.
+	measure 'Horas en servicio' = [Horas trabajando] + [Horas esperando] + [Horas atascado]
+		formatString: #,0
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: a677f3db-997c-5416-a79c-92c0c5a68362
+
+	/// Pedidos que mueve un robot en una hora en servicio.
+	measure 'Pedidos por robot y hora' = DIVIDE ( SUM ( 'Registro de robots'[Pedidos] ), [Horas en servicio] )
+		formatString: #,0.0
+		displayFolder: 4 Los robots
+		lineageTag: 8d34c224-c44f-5a96-b96c-5df8a81f6d79
+
+	/// Turnos trabajados entre los previstos.
+	measure 'Robots en servicio' = DIVIDE ( SUM ( 'Registro de robots'[Turnos en servicio] ), SUM ( 'Registro de robots'[Turnos previstos] ) )
+		formatString: 0.0 %
+		displayFolder: 4 Los robots
+		lineageTag: 4f40bc94-145e-55ce-9ce1-663e7598d413
+
+	/// De cada hora de robot en servicio, los minutos trabajando.
+	measure 'Minutos trabajando' =
+			VAR _n = IF ( ISFILTERED ( Escena[Número] ), [Robot elegido] )
+			RETURN
+			    60
+			        * IF (
+			            ISBLANK ( _n ),
+			            DIVIDE ( [Horas trabajando], [Horas en servicio] ),
+			            CALCULATE ( DIVIDE ( [Horas trabajando], [Horas en servicio] ), Robot[Robot] = _n )
+			        )
+		formatString: #,0.0
+		displayFolder: 4 Los robots
+		lineageTag: 42cc895f-2d96-59d1-9d64-616911748432
+
+	/// De cada hora de robot en servicio, los minutos esperando.
+	measure 'Minutos esperando' =
+			VAR _n = IF ( ISFILTERED ( Escena[Número] ), [Robot elegido] )
+			RETURN
+			    60
+			        * IF (
+			            ISBLANK ( _n ),
+			            DIVIDE ( [Horas esperando], [Horas en servicio] ),
+			            CALCULATE ( DIVIDE ( [Horas esperando], [Horas en servicio] ), Robot[Robot] = _n )
+			        )
+		formatString: #,0.0
+		displayFolder: 4 Los robots
+		lineageTag: 3c7e0de4-0cd7-53b0-bb09-b8b754ddb1d9
+
+	/// De cada hora de robot en servicio, los minutos atascado.
+	measure 'Minutos atascado' =
+			VAR _n = IF ( ISFILTERED ( Escena[Número] ), [Robot elegido] )
+			RETURN
+			    60
+			        * IF (
+			            ISBLANK ( _n ),
+			            DIVIDE ( [Horas atascado], [Horas en servicio] ),
+			            CALCULATE ( DIVIDE ( [Horas atascado], [Horas en servicio] ), Robot[Robot] = _n )
+			        )
+		formatString: #,0.0
+		displayFolder: 4 Los robots
+		lineageTag: f5d1359d-7e35-52ab-9739-e0c5d7e02df1
+
+	/// El robot elegido en el menú, en la gráfica o en la nave. En blanco, si no hay uno solo.
+	measure 'Robot elegido' =
+			IF (
+			    HASONEVALUE ( Robot[Robot] ),
+			    MAX ( Robot[Robot] ),
+			    IF ( ISFILTERED ( Escena[Número] ), CALCULATE ( SELECTEDVALUE ( Escena[Número] ), Escena[Tipo] = 0 ) )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: 70cb7418-35b4-5897-9491-abb25acb851c
+
+	/// El que más turnos ha faltado con los filtros elegidos.
+	measure 'Robot con menos servicio' =
+			VAR _t = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( Robot[Robot] ), "@s", [Robots en servicio] ), REMOVEFILTERS ( Robot ) )
+			RETURN
+			    MAXX ( TOPN ( 1, FILTER ( _t, NOT ISBLANK ( [@s] ) ), [@s], ASC, Robot[Robot], ASC ), Robot[Robot] )
+		formatString: 0
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: 791dfd18-1d90-53ae-8b6b-d4ee1ce6a5d9
+
+	/// El de la ficha de la página Robots.
+	measure 'Robot destacado' = COALESCE ( [Robot elegido], [Robot con menos servicio] )
+		formatString: 0
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: 36b58b4e-800e-5c95-af77-206d40725bed
+
+	/// Minutos que suman los robots atascados en un pasillo durante una hora. Con turnos de día, solo de 6 a 22.
+	measure 'Minutos parados por hora' =
+			VAR _h = SELECTEDVALUE ( Hora[Hora] )
+			VAR _dia = NOT ISEMPTY ( FILTER ( VALUES ( Turno[Turno] ), Turno[Turno] <> "Noche" ) )
+			RETURN
+			    IF (
+			        ISBLANK ( _h ) || NOT _dia || ( _h >= 6 && _h < 22 ),
+			        CALCULATE ( DIVIDE ( SUM ( Atascos[Minutos parados] ), SUM ( Atascos[Horas activas] ) ), Calendario[Año] = 2026 )
+			    )
+		formatString: #,0
+		displayFolder: 4 Los robots
+		lineageTag: 7035169b-0879-5936-bf38-8f18cc56e62a
+
+	/// De 0 a 1, frente al peor pasillo y hora.
+	measure 'Atasco relativo' =
+			VAR _tope =
+			    CALCULATE (
+			        MAXX ( CROSSJOIN ( FILTER ( ALL ( Pasillo[Zona] ), Pasillo[Zona] < 6 ), ALL ( Hora[Hora] ) ), [Minutos parados por hora] ),
+			        REMOVEFILTERS ( Pasillo ), REMOVEFILTERS ( Hora )
+			    )
+			RETURN
+			    DIVIDE ( [Minutos parados por hora], MAX ( 1, _tope ) )
+		formatString: 0.00
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: adf78670-bba6-5779-a9e7-e2db35f4748f
+
+	/// Fondo de cada celda del mapa de atascos: más rojo, más minutos parados.
+	measure 'Color del atasco' =
+			VAR _t = [Atasco relativo]
+			VAR _k = POWER ( MAX ( 0, _t ), 1.15 )
+			VAR _r = ROUND ( 253 - 52 * _k, 0 )
+			VAR _g = ROUND ( 240 - 198 * _k, 0 )
+			VAR _b = ROUND ( 238 - 208 * _k, 0 )
+			RETURN
+			    IF ( NOT ISBLANK ( _t ), "#" & MID ( "0123456789ABCDEF", QUOTIENT ( _r, 16 ) + 1, 1 ) & MID ( "0123456789ABCDEF", MOD ( _r, 16 ) + 1, 1 ) & MID ( "0123456789ABCDEF", QUOTIENT ( _g, 16 ) + 1, 1 ) & MID ( "0123456789ABCDEF", MOD ( _g, 16 ) + 1, 1 ) & MID ( "0123456789ABCDEF", QUOTIENT ( _b, 16 ) + 1, 1 ) & MID ( "0123456789ABCDEF", MOD ( _b, 16 ) + 1, 1 ) )
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: b396680f-43bc-5677-bc5c-54a49bc63f3f
+
+	/// Blanca sobre los rojos fuertes.
+	measure 'Color de la letra del atasco' = VAR _t = [Atasco relativo] RETURN IF ( NOT ISBLANK ( _t ), IF ( _t > 0.78, "#FFFFFF", "#15211E" ) )
+		isHidden
+		displayFolder: 4 Los robots
+		lineageTag: c5d237e9-afa6-535d-aa8a-e475cd97eef2
+
+	/// Pedidos por hora medidos de junio a noviembre de 2026.
+	measure 'Ritmo con los 20 robots' = CALCULATE ( [Pedidos por hora], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Turno ), Calendario[Mes del proyecto] >= 4 )
+		formatString: #,0
+		displayFolder: 5 Qué hacer
+		lineageTag: f9e2cfaf-6fb9-59f1-b6f8-22c4e9043add
+
+	/// Lo que puede sacar la nave en un día, sin noches.
+	measure 'Pedidos al día con dos turnos' = 16 * [Ritmo con los 20 robots]
+		formatString: #,0
+		displayFolder: 5 Qué hacer
+		lineageTag: bdc563dd-e1eb-5855-a7fd-8dd8b846e445
+
+	/// Pedidos que añade cada opción en un día laborable.
+	measure 'Pedidos de más al día' =
+			VAR _hoy = [Ritmo con los 20 robots]
+			RETURN
+			    SUMX ( Opciones, IF ( Opciones[Tipo] = "Noche", _hoy * 8 / 5, 16 * ( Opciones[Pedidos por hora calculados] / Opciones[Calculados hoy] - 1 ) * _hoy ) )
+		formatString: +#,0;−#,0;0
+		displayFolder: 5 Qué hacer
+		lineageTag: e4e3a55e-987f-55ca-80e3-fe7763dec5e8
+
+	/// Coste al mes de la opción entre los pedidos que añade. Los robots nuevos, a lo que costaron los primeros con su cargador y su parte del programa.
+	measure 'Coste de cada pedido de más' =
+			VAR _hora = [Precio de la hora]
+			VAR _mantiene = [Mantenimiento elegido]
+			VAR _vida = [Vida elegida]
+			VAR _robot = CALCULATE ( [Gastado], REMOVEFILTERS ( 'Inversión' ), 'Inversión'[Orden] <= 3 ) / 20
+			RETURN
+			    SUMX (
+			        Opciones,
+			        DIVIDE (
+			            SWITCH ( Opciones[Tipo], "Noche", 48 * _hora * 52 / 12, "Persona", 16 * 21 * _hora, Opciones[Robots nuevos] * ( 30000 * _mantiene / 1200 + _robot / _vida / 12 ) ),
+			            21 * [Pedidos de más al día]
+			        )
+			    )
+		formatString: #,0.00 "€"
+		displayFolder: 5 Qué hacer
+		lineageTag: e0b14d50-0243-5efa-a343-675f58ea6e13
+
+	/// Meses desde noviembre de 2026 hasta que dos turnos no lleguen un mes normal. En blanco, más de seis años.
+	measure 'Meses que aguanta la nave' =
+			VAR _cabe = [Pedidos al día con dos turnos]
+			VAR _crece = 1 + [Crecimiento elegido] / 100
+			RETURN
+			    MINX (
+			        FILTER ( ALL ( Demanda ), Demanda[Campaña] = 0 && Demanda[Pedidos al día] * POWER ( _crece, ( Demanda[Meses] - 0.5 ) / 12 ) > _cabe ),
+			        Demanda[Meses]
+			    )
+		formatString: 0
+		displayFolder: 5 Qué hacer
+		lineageTag: a3515814-a790-5c82-bf54-40f09a89116d
+
+	/// Lo mismo, con la opción de la fila puesta.
+	measure 'Meses que aguanta la opción' =
+			VAR _cabe = [Pedidos al día con dos turnos] + [Pedidos de más al día]
+			VAR _crece = 1 + [Crecimiento elegido] / 100
+			RETURN
+			    MINX (
+			        FILTER ( ALL ( Demanda ), Demanda[Campaña] = 0 && Demanda[Pedidos al día] * POWER ( _crece, ( Demanda[Meses] - 0.5 ) / 12 ) > _cabe ),
+			        Demanda[Meses]
+			    )
+		formatString: 0
+		isHidden
+		displayFolder: 5 Qué hacer
+		lineageTag: 10bfbf58-6413-56cb-876b-573135f11d94
+
+	/// Primer mes normal en el que la nave se quedaría corta con esa opción.
+	measure 'Aguanta hasta' =
+			VAR _m = [Meses que aguanta la opción]
+			VAR _f = EDATE ( DATE ( 2026, 11, 1 ), _m )
+			RETURN
+			    IF ( NOT ISEMPTY ( Opciones ), IF ( ISBLANK ( _m ), "más de 6 años", MID ( "enefebmarabrmayjunjulagosepoctnovdic", 3 * MONTH ( _f ) - 2, 3 ) & " " & YEAR ( _f ) ) )
+		displayFolder: 5 Qué hacer
+		lineageTag: 68d20434-3066-5f61-94b1-f62585eb9fa6
+
+	/// Resalta la opción más barata.
+	measure 'Color del coste' =
+			VAR _este = [Coste de cada pedido de más]
+			VAR _menos = MINX ( ALL ( Opciones ), [Coste de cada pedido de más] )
+			RETURN
+			    IF ( _este <= _menos, "#005442", "#8C999D" )
+		isHidden
+		displayFolder: 5 Qué hacer
+		lineageTag: 4ddb4f55-3939-56ad-b4aa-dba234e356d9
+
+	/// Con los robots, en los meses y turnos elegidos.
+	measure 'Pedidos por hora 2026' = CALCULATE ( [Pedidos por hora], Calendario[Año] = 2026 )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: c925c986-581e-59b9-9757-bb99f735dd9b
+
+	/// Un año antes, sin robots, en los mismos meses y turnos.
+	measure 'Pedidos por hora 2025' = CALCULATE ( [Pedidos por hora], Calendario[Año] = 2025 )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: a6053f8c-ca64-5bdf-80cf-1bf1121e614e
+
+	/// Con los robots, en los meses y turnos elegidos.
+	measure 'Pedidos por persona y hora 2026' = CALCULATE ( [Pedidos por persona y hora], Calendario[Año] = 2026 )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: 4471bd84-75e9-5362-b6b5-855030e3336a
+
+	/// Un año antes, sin robots, en los mismos meses y turnos.
+	measure 'Pedidos por persona y hora 2025' = CALCULATE ( [Pedidos por persona y hora], Calendario[Año] = 2025 )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: 2eb8be6d-03c6-56b5-975e-872650e1a669
+
+	/// Con los robots, en los meses y turnos elegidos.
+	measure 'Horas de persona 2026' = CALCULATE ( [Horas de persona], Calendario[Año] = 2026 )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: e1618811-bdd8-5afd-8c77-3e45c3ff8624
+
+	/// Un año antes, sin robots, en los mismos meses y turnos.
+	measure 'Horas de persona 2025' = CALCULATE ( [Horas de persona], Calendario[Año] = 2025 )
+		formatString: #,0
+		displayFolder: 1 La nave
+		lineageTag: 0a82c48a-10e3-59d9-85e3-4de889283981
+
+	/// Con los robots, en los meses y turnos elegidos.
+	measure 'Kilómetros por persona y turno 2026' = CALCULATE ( [Kilómetros por persona y turno], Calendario[Año] = 2026 )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: 78aa7645-10c3-5404-af2b-3c5ac09ef36a
+
+	/// Un año antes, sin robots, en los mismos meses y turnos.
+	measure 'Kilómetros por persona y turno 2025' = CALCULATE ( [Kilómetros por persona y turno], Calendario[Año] = 2025 )
+		formatString: #,0.0
+		displayFolder: 1 La nave
+		lineageTag: 24d2324a-91ac-5f4b-8b94-f482198283c2
+
+	/// Con los robots, en los meses y turnos elegidos.
+	measure 'Servidos el mismo día 2026' = CALCULATE ( [Servidos el mismo día], Calendario[Año] = 2026 )
+		formatString: 0.0 %
+		displayFolder: 1 La nave
+		lineageTag: a9b87138-1805-54df-9f3a-d2772d6efe0c
+
+	/// Un año antes, sin robots, en los mismos meses y turnos.
+	measure 'Servidos el mismo día 2025' = CALCULATE ( [Servidos el mismo día], Calendario[Año] = 2025 )
+		formatString: 0.0 %
+		displayFolder: 1 La nave
+		lineageTag: 31912d06-734d-5914-9bcb-dd7519f9073e
+
+	/// Con los robots, en los meses y turnos elegidos.
+	measure 'Coste por pedido 2026' = CALCULATE ( [Coste por pedido], Calendario[Año] = 2026 )
+		formatString: #,0.00 "€"
+		displayFolder: 2 El dinero
+		lineageTag: 32526f0d-6a92-5255-8b37-48f882bafce8
+
+	/// Un año antes, sin robots, en los mismos meses y turnos.
+	measure 'Coste por pedido 2025' = CALCULATE ( [Coste por pedido], Calendario[Año] = 2025 )
+		formatString: #,0.00 "€"
+		displayFolder: 2 El dinero
+		lineageTag: ae0bc819-c565-53b3-8c22-82bebd9b8624
+
+	/// Parte del coste de cada pedido que se va en personas, en 2026.
+	measure Personas = CALCULATE ( [Coste de personas por pedido], Calendario[Año] = 2026 )
+		formatString: #,0.00 "€"
+		displayFolder: 6 Gráficas
+		lineageTag: fa042903-9a9d-5af7-8fba-a2de62f1f7e7
+
+	/// Parte del coste de cada pedido que se va en robots, en 2026.
+	measure Robots = CALCULATE ( [Coste de robots por pedido], Calendario[Año] = 2026 )
+		formatString: #,0.00 "€"
+		displayFolder: 6 Gráficas
+		lineageTag: d6567ce5-a81e-5755-adef-8d9e08ab8d88
+
+	/// Dinero acumulado hasta noviembre de 2026.
+	measure Real = IF ( MAX ( Caja[Mes] ) <= 9, [Dinero acumulado] )
+		formatString: #,0 "€"
+		displayFolder: 6 Gráficas
+		lineageTag: ae8e0296-5e15-5a02-b2d9-8d15b70c7292
+
+	/// Dinero acumulado a partir de noviembre de 2026, si todo sigue igual.
+	measure Previsión = IF ( MAX ( Caja[Mes] ) >= 9, [Dinero acumulado] )
+		formatString: #,0 "€"
+		displayFolder: 6 Gráficas
+		lineageTag: 9b700aa4-ec48-5655-a6f2-608e6ca4186c
+
+	/// Horas de persona que habrían costado los pedidos de cada mes al ritmo de 2025. Solo con todos los turnos elegidos.
+	measure 'Horas que habrían hecho falta' =
+			IF (
+			    COUNTROWS ( VALUES ( Turno[Turno] ) ) = 4 && MAX ( Calendario[Mes del proyecto] ) >= 1,
+			    CALCULATE ( [Pedidos], REMOVEFILTERS ( Turno ) ) * [Horas por pedido en 2025]
+			)
+		formatString: #,0
+		displayFolder: 6 Gráficas
+		lineageTag: 470c83bb-ecc4-52cd-b42b-45d030ee95f7
+
+	/// El punto de la curva del estudio donde está la nave.
+	measure 'Medido con 20 robots' = IF ( MAX ( Curva[Robots] ) = 20 && COUNTROWS ( Curva ) = 1, [Ritmo con los 20 robots] )
+		formatString: #,0
+		displayFolder: 6 Gráficas
+		lineageTag: b03320d6-74e0-564b-ac2e-5b5b22ba3474
+
+	/// Curva del estudio, de 0 a 40 robots.
+	measure 'Calculado por el estudio' = IF ( MAX ( Curva[Robots] ) <= 40, SUM ( Curva[Pedidos por hora calculados] ) )
+		formatString: #,0
+		displayFolder: 6 Gráficas
+		lineageTag: 0d3e3ce3-5149-5100-be22-53dc66f63613
+
+	/// Los tres puntos marcados en la curva: hoy, cuándo se recupera y cinco años.
+	measure 'Hitos del dinero' =
+			VAR _k = MAX ( Caja[Mes] )
+			RETURN
+			    IF ( _k = 9 || _k = 60 || _k = [Meses hasta recuperar], [Dinero acumulado] )
+		formatString: #,0 "€"
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 59e28034-8115-533f-ba71-106e079fecff
+
+	/// Texto de los puntos marcados.
+	measure 'Etiqueta de los hitos' =
+			VAR _k = MAX ( Caja[Mes] )
+			VAR _m = [Meses hasta recuperar]
+			VAR _v = [Dinero acumulado]
+			VAR _f = EDATE ( DATE ( 2026, 2, 1 ), _m )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _k = _m, "Se recupera en " & MID ( "enefebmarabrmayjunjulagosepoctnovdic", 3 * MONTH ( _f ) - 2, 3 ) & " " & YEAR ( _f ),
+			        _k = 9, "Hoy: " & IF ( ISBLANK ( _v ), "–", SUBSTITUTE ( FORMAT ( _v, "#,0", "es-ES" ), "-", "−" ) ) & " €",
+			        _k = 60, IF ( _v > 0, "+" ) & SUBSTITUTE ( FORMAT ( _v / 1000, "#,0", "es-ES" ), "-", "−" ) & " mil €"
+			    )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 1eb72f09-2fcc-5bb0-a138-722f358d5384
+
+	/// El mes en el que el dinero acumulado llega a cero, para la gráfica pequeña de Resumen.
+	measure 'Punto de recuperación' = IF ( MAX ( Caja[Mes] ) = [Meses hasta recuperar], [Dinero acumulado] )
+		formatString: #,0 "€"
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 7549b0e8-d7c1-5944-8a68-d5a5e5949a6d
+
+	/// Mes y año en que se recupera la inversión.
+	measure 'Etiqueta de la recuperación' =
+			VAR _m = [Meses hasta recuperar]
+			VAR _f = EDATE ( DATE ( 2026, 2, 1 ), _m )
+			RETURN
+			    IF ( MAX ( Caja[Mes] ) = _m, MID ( "enefebmarabrmayjunjulagosepoctnovdic", 3 * MONTH ( _f ) - 2, 3 ) & " " & YEAR ( _f ) )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: bd441b82-5d08-570c-91b5-201b330b0223
+
+	/// Texto al final de la línea del estudio.
+	measure 'Etiqueta del estudio' =
+			VAR _v = [Dinero según el estudio]
+			RETURN
+			    IF ( MAX ( Caja[Mes] ) = 60, IF ( _v > 0, "+" ) & SUBSTITUTE ( FORMAT ( _v / 1000, "#,0", "es-ES" ), "-", "−" ) & " mil €" )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 2bf175b4-da1f-5e48-9389-992f12ac44d6
+
+	/// Los robots que había al empezar y el último valor.
+	measure 'Etiqueta del ritmo 2026' =
+			VAR _p = MAX ( Calendario[Mes corto] )
+			RETURN
+			    SWITCH ( _p, "mar", "8", "abr", "14", "may", "20 robots", "nov", FORMAT ( [Pedidos por hora 2026], "#,0", "es-ES" ) )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: c677d520-d832-528c-a917-19e5d9f1cc8d
+
+	/// El último valor.
+	measure 'Etiqueta del ritmo 2025' = IF ( MAX ( Calendario[Mes corto] ) = "dic", FORMAT ( [Pedidos por hora 2025], "#,0", "es-ES" ) )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 6e53c521-7520-56f1-86a4-cf6a7c990f9b
+
+	/// El último valor.
+	measure 'Etiqueta de servidos 2026' = IF ( MAX ( Calendario[Mes corto] ) = "nov", FORMAT ( 100 * [Servidos el mismo día 2026], "#,0", "es-ES" ) & " %" )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 0cad7df1-d5ac-5c74-bda2-76a1c46bd445
+
+	/// El último valor.
+	measure 'Etiqueta de servidos 2025' = IF ( MAX ( Calendario[Mes corto] ) = "dic", FORMAT ( 100 * [Servidos el mismo día 2025], "#,0", "es-ES" ) & " %" )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 4ff7dfc5-db2e-5dfd-8102-63fd4d723fb1
+
+	/// Los robots que había cada mes hasta completar los 20.
+	measure 'Etiqueta de robots que llegan' = SWITCH ( MAX ( Calendario[Mes del proyecto] ), 1, "8 robots", 2, "14", 3, "20" )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: b94e5e90-a45e-57fd-bd8c-e7809028350d
+
+	/// Texto del punto medido.
+	measure 'Etiqueta de lo medido' = IF ( NOT ISBLANK ( [Medido con 20 robots] ), "20 robots: " & FORMAT ( [Medido con 20 robots], "#,0", "es-ES" ) )
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: ffb9a4d8-8120-55b3-be8b-13e2ec4dfb14
+
+	/// Lo que la nave necesita saber de los datos: el color del suelo, las etiquetas de los pasillos y el robot destacado.
+	measure 'Valor en la escena' =
+			VAR _nave = SELECTEDVALUE ( Escena[Nave] )
+			VAR _tipo = SELECTEDVALUE ( Escena[Tipo] )
+			VAR _z = SELECTEDVALUE ( Escena[Número] )
+			VAR _seVe = _z > 5 || _z IN VALUES ( Pasillo[Zona] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        _tipo = 4,
+			            VAR _m = CALCULATE ( DIVIDE ( SUM ( Atascos[Minutos parados] ), SUM ( Atascos[Horas activas] ) ), REMOVEFILTERS ( Pasillo ), Pasillo[Zona] = _z, Calendario[Año] = 2026 )
+			            RETURN IF ( _seVe, DIVIDE ( _m, SELECTEDVALUE ( Escena[Base] ), 0 ) ),
+			        _tipo = 6 && _nave = 1,
+			            VAR _todo = CALCULATE ( SUM ( Atascos[Minutos parados] ), REMOVEFILTERS ( Pasillo ), Calendario[Año] = 2026 )
+			            RETURN IF ( _seVe && NOT ISBLANK ( _todo ), 100 * DIVIDE ( CALCULATE ( SUM ( Atascos[Minutos parados] ), REMOVEFILTERS ( Pasillo ), Pasillo[Zona] = _z, Calendario[Año] = 2026 ), _todo, 0 ) ),
+			        _tipo = 6 && _nave = 0,
+			            IF ( _seVe, CALCULATE ( DIVIDE ( SUM ( Atascos[Líneas] ), SUM ( Atascos[Horas activas] ) ), REMOVEFILTERS ( Pasillo ), Pasillo[Zona] = _z, Calendario[Año] = 2025 ) ),
+			        _tipo = 7, COALESCE ( [Robot destacado], 0 ),
+			        NOT ISBLANK ( _tipo ), 0
+			    )
+		formatString: #,0.00
+		isHidden
+		displayFolder: 6 Gráficas
+		lineageTag: 8bb92d61-84b3-55d1-9bf7-b5f73fd18c56
+
+	/// Los meses elegidos, con palabras.
+	measure Periodo =
+			VAR _l = CALCULATETABLE ( VALUES ( Calendario[Número de mes] ), KEEPFILTERS ( Calendario[Con robots] = 1 ) )
+			VAR _n = COUNTROWS ( _l )
+			VAR _a = MINX ( _l, Calendario[Número de mes] )
+			VAR _b = MAXX ( _l, Calendario[Número de mes] )
+			VAR _nombres = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre"
+			VAR _t =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _n ), "sin meses",
+			        _n = 1, PATHITEM ( _nombres, _a ) & " de 2026",
+			        _b - _a + 1 = _n, PATHITEM ( _nombres, _a ) & " a " & PATHITEM ( _nombres, _b ) & " de 2026",
+			        CONCATENATEX ( FILTER ( _l, Calendario[Número de mes] < _b ), PATHITEM ( _nombres, Calendario[Número de mes] ), ", ", Calendario[Número de mes] ) & " y " & PATHITEM ( _nombres, _b ) & " de 2026"
+			    )
+			RETURN
+			    UPPER ( LEFT ( _t, 1 ) ) & MID ( _t, 2, 200 )
+		displayFolder: 7 Textos
+		lineageTag: 749c203c-d71b-5ef5-9d8c-fad417b89bca
+
+	/// Texto del botón de los meses.
+	measure 'Periodo corto' =
+			VAR _t = [Periodo]
+			RETURN
+			    IF ( LEN ( _t ) <= 34, _t, COUNTROWS ( CALCULATETABLE ( VALUES ( Calendario[Número de mes] ), KEEPFILTERS ( Calendario[Con robots] = 1 ) ) ) & " meses de 2026" )
+		displayFolder: 7 Textos
+		lineageTag: 5f29614f-ac4e-5701-907a-0788f1be1891
+
+	/// Los turnos elegidos, con palabras.
+	measure 'Turnos elegidos' =
+			VAR _l = VALUES ( Turno[Turno] )
+			VAR _n = COUNTROWS ( _l )
+			VAR _ultimo = MAXX ( VALUES ( Turno[Orden] ), Turno[Orden] )
+			VAR _t =
+			    IF (
+			        _n = 4,
+			        "todos los turnos",
+			        IF ( _n = 1, LOWER ( MAX ( Turno[Turno] ) ), CONCATENATEX ( FILTER ( VALUES ( Turno ), Turno[Orden] < _ultimo ), LOWER ( Turno[Turno] ), ", ", Turno[Orden] ) & " y " & CALCULATE ( LOWER ( MAX ( Turno[Turno] ) ), Turno[Orden] = _ultimo ) )
+			    )
+			RETURN
+			    UPPER ( LEFT ( _t, 1 ) ) & MID ( _t, 2, 100 )
+		displayFolder: 7 Textos
+		lineageTag: e05e0a0a-753d-5735-a390-8057e8f733ad
+
+	/// Texto del botón de los turnos en la página Robots.
+	measure 'Turnos y robot elegidos' = VAR _r = [Robot elegido] RETURN [Turnos elegidos] & IF ( NOT ISBLANK ( _r ), ", R-" & FORMAT ( _r, "00" ) )
+		displayFolder: 7 Textos
+		lineageTag: 1a420b66-cba7-5069-ba2e-b833fdb53726
+
+	/// Texto del botón de los supuestos.
+	measure 'Supuestos elegidos' = VAR _h = [Precio de la hora] RETURN IF ( ISBLANK ( _h ), "–", SUBSTITUTE ( FORMAT ( _h, "#,0.00", "es-ES" ), "-", "−" ) ) & " €" & " la hora, " & [Vida elegida] & " años de vida, +" & [Crecimiento elegido] & " % de pedidos al año"
+		displayFolder: 7 Textos
+		lineageTag: 36e78675-63bb-51ba-8667-aab5bf81fb44
+
+	/// Lo que se compara, debajo del título de cada página.
+	measure 'Frase de la comparación' =
+			VAR _n = COUNTROWS ( CALCULATETABLE ( VALUES ( Calendario[Número de mes] ), KEEPFILTERS ( Calendario[Con robots] = 1 ) ) )
+			RETURN
+			    [Periodo] & IF ( _n > 1, " frente a los mismos meses", " frente al mismo mes" ) & " de 2025. Nave y cifras ficticias"
+		displayFolder: 7 Textos
+		lineageTag: 55b96f01-db8b-59d3-9bb0-594fde799fa5
+
+	/// Título de la tabla de Resumen.
+	measure 'Título de la comparativa' = IF ( COUNTROWS ( VALUES ( Turno[Turno] ) ) < 4, "El estudio y lo que ha pasado, con todos los turnos", "Lo que decía el estudio y lo que ha pasado" )
+		displayFolder: 7 Textos
+		lineageTag: c36d400f-0e9f-552d-993d-ed68a8b5e973
+
+	/// Título de la barra de la página Robots.
+	measure 'Título de la hora del robot' = VAR _r = [Robot elegido] RETURN "En qué se le va la hora " & IF ( ISBLANK ( _r ), "a un robot", "al R-" & FORMAT ( _r, "00" ) )
+		displayFolder: 7 Textos
+		lineageTag: 82f9f81b-4c3b-5ac2-90e7-57423b01d2e7
+
+	/// Subtítulo de la tabla de opciones.
+	measure 'Título de las opciones' =
+			VAR _m = [Meses que aguanta la nave]
+			VAR _f = EDATE ( DATE ( 2026, 11, 1 ), _m )
+			RETURN
+			    "Hoy la nave aguanta " & IF ( ISBLANK ( _m ), "más de seis años", "hasta " & PATHITEM ( "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre", MONTH ( _f ) ) & " de " & YEAR ( _f ) )
+		displayFolder: 7 Textos
+		lineageTag: d3b0dd88-cafc-56e9-b719-fee72189a0b9
+
+	/// La hoja de estilo de las tarjetas de cifras. Cambiarla aquí las cambia todas.
+	measure 'Estilo de las tarjetas' = "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.p{font-size:15px;line-height:1.3}.p{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-content:space-between;padding:14px 17px 13px}.ic{width:46px;height:46px;border-radius:12px;background:#E4F4EE;color:#005442;display:grid;place-items:center;margin-" & "top:3px}.ic svg{width:25px;height:25px}.t{font-size:16px;color:#5B676B;line-height:1.2}.v{display:flex;align-items:baseline;gap:10px;margin-top:1px;white-space:nowrap}.v b{font-size:36px;font-weight:600;line-height:1.15;letter-spacing:-.6px}.v u{text-decoration:none;font-size:20px;letter-spacing:0;margin-left:4px}.d{font-weight:600;padding:2px 8px;border-radius:7px;background:#EEF2F3;color:#5B676B}.ok{background:#E4F4EE;color:#00684F}.mal{background:#FCE4E4;color:#A3261D}.avi{background:#FCF0DE;" & "color:#7A4F00}.dos{grid-column:1/3;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;color:#5B676B;line-height:1}.dos i{height:6px;border-radius:3px;background:#A9B4B8;display:block;min-width:3px}.dos i.b{background:#005442}.dos span{grid-row:1/3;grid-column:2}.uno{grid-column:1/3}.uno i{display:block;height:8px;border-radius:4px;background:#E3EAEB;overflow:hidden}.uno i i{background:#005442}.n{color:#5B676B;white-space:nowrap}@media (max-width:300px){.p{grid-template-c" & "olumns:1fr;padding:11px 12px}.ic{display:none}.t{font-size:14px}.v{flex-wrap:wrap;gap:3px 8px}.v b{font-size:clamp(23px,17vw,28px)}.v u{font-size:16px}.d{font-size:13.5px}.dos,.uno{grid-column:1}.dos{font-size:14px}.n{font-size:14px;white-space:normal;line-height:1.2}}</style>"
+		isHidden
+		displayFolder: 8 Tarjetas
+		lineageTag: 1fbfb051-b2db-5bb2-b642-1d61c3a29285
+
+	/// Resumen.
+	measure 'Tarjeta · Pedidos por hora' =
+			VAR _b = [Pedidos por hora 2026]
+			VAR _a = [Pedidos por hora 2025]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 16.5a8 8 0 1 1 15 0M12 14l3.8-4.6'/><circle cx='12' cy='14.6' r='1.4'/></svg></div><div><div class='t'>Pedidos por hora</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "</b>"
+			& ( IF (
+			    ISBLANK ( _a ) || ISBLANK ( _b ),
+			    "",
+			    VAR _q = DIVIDE ( _b, _a ) - 1
+			    VAR _igual = ABS ( _q ) < 0.005
+			    RETURN
+			        "<span class='d " & IF ( _igual, "", IF ( _q > 0, "ok", "mal" ) ) & "'>"
+			            & IF ( _igual, "igual", IF ( _q > 0, "▲ ", "▼ " ) & FORMAT ( 100 * ABS ( _q ), "#,0", "es-ES" ) & " %" ) & "</span>"
+			) )
+			& "</div></div><div class='dos'><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _a, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><i class='b' style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _b, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><span>antes "
+			& ( IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( _a, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "</span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 9c9f7f2f-3643-5107-971b-68dd46682d82
+
+	/// Resumen.
+	measure 'Tarjeta · Pedidos por persona y hora' =
+			VAR _b = [Pedidos por persona y hora 2026]
+			VAR _a = [Pedidos por persona y hora 2025]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='7.6' r='3.4'/><path d='M5.4 19.6c.5-3.9 3-6 6.6-6s6.1 2.1 6.6 6'/></svg></div><div><div class='t'>Pedidos por persona y hora</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</b>"
+			& ( IF (
+			    ISBLANK ( _a ) || ISBLANK ( _b ),
+			    "",
+			    VAR _q = DIVIDE ( _b, _a ) - 1
+			    VAR _igual = ABS ( _q ) < 0.005
+			    RETURN
+			        "<span class='d " & IF ( _igual, "", IF ( _q > 0, "ok", "mal" ) ) & "'>"
+			            & IF ( _igual, "igual", IF ( _q > 0, "▲ ", "▼ " ) & FORMAT ( 100 * ABS ( _q ), "#,0", "es-ES" ) & " %" ) & "</span>"
+			) )
+			& "</div></div><div class='dos'><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _a, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><i class='b' style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _b, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><span>antes "
+			& ( IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( _a, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 9aa58d7d-9bd2-5c81-aa5f-30b028471eba
+
+	/// Resumen y Horas.
+	measure 'Tarjeta · Horas de persona' =
+			VAR _b = COALESCE ( [Horas de persona 2026], 0 )
+			VAR _a = [Horas de persona 2025]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg></div><div><div class='t'>Horas de persona</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "</b>"
+			& ( IF (
+			    ISBLANK ( _a ) || ISBLANK ( _b ),
+			    "",
+			    VAR _q = DIVIDE ( _b, _a ) - 1
+			    VAR _igual = ABS ( _q ) < 0.005
+			    RETURN
+			        "<span class='d " & IF ( _igual, "", IF ( _q < 0, "ok", "mal" ) ) & "'>"
+			            & IF ( _igual, "igual", IF ( _q > 0, "▲ ", "▼ " ) & FORMAT ( 100 * ABS ( _q ), "#,0", "es-ES" ) & " %" ) & "</span>"
+			) )
+			& "</div></div><div class='dos'><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _a, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><i class='b' style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _b, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><span>antes "
+			& ( IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( _a, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "</span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 99e9bd90-5cb8-5226-891c-0855664adb8b
+
+	/// Resumen.
+	measure 'Tarjeta · Coste por pedido' =
+			VAR _b = [Coste por pedido 2026]
+			VAR _a = [Coste por pedido 2025]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.8l7.4 3.9v8.6L12 20.2l-7.4-3.9V7.7zM4.8 7.8L12 11.6l7.2-3.8M12 11.6v8.4'/></svg></div><div><div class='t'>Coste por pedido</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0.00", "es-ES" ), "-", "−" ) ) )
+			& "<u>€</u></b>"
+			& ( IF (
+			    ISBLANK ( _a ) || ISBLANK ( _b ),
+			    "",
+			    VAR _q = DIVIDE ( _b, _a ) - 1
+			    VAR _igual = ABS ( _q ) < 0.005
+			    RETURN
+			        "<span class='d " & IF ( _igual, "", IF ( _q < 0, "ok", "mal" ) ) & "'>"
+			            & IF ( _igual, "igual", IF ( _q > 0, "▲ ", "▼ " ) & FORMAT ( 100 * ABS ( _q ), "#,0", "es-ES" ) & " %" ) & "</span>"
+			) )
+			& "</div></div><div class='dos'><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _a, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><i class='b' style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _b, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><span>antes "
+			& ( IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( _a, "#,0.00", "es-ES" ), "-", "−" ) ) & " €" )
+			& "</span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 0f6abe68-3bd0-54cb-90e5-26e0474def4c
+
+	/// Resumen. Hasta el último mes elegido.
+	measure 'Tarjeta · Inversión recuperada' =
+			VAR _r = [Recuperado]
+			VAR _i = [Inversión total]
+			VAR _p = 100 * DIVIDE ( _r, _i )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4'/></svg></div><div><div class='t'>Inversión recuperada</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "<u>%</u></b>"
+			& ( "<span class='n'>" & IF ( ISBLANK ( _r ), "–", SUBSTITUTE ( FORMAT ( _r, "#,0", "es-ES" ), "-", "−" ) ) & " de " & IF ( ISBLANK ( _i ), "–", SUBSTITUTE ( FORMAT ( _i, "#,0", "es-ES" ), "-", "−" ) ) & " €" & "</span>" )
+			& "</div></div><div class='uno'><i><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _r, _i ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i></i></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: c1524633-8200-5a5c-aaa7-b09728edc7cb
+
+	/// Robots.
+	measure 'Tarjeta · Pedidos por robot y hora' =
+			VAR _n = [Robot elegido]
+			VAR _b = IF ( ISBLANK ( _n ), CALCULATE ( [Pedidos por robot y hora], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ) ), CALCULATE ( [Pedidos por robot y hora], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] = _n ) )
+			VAR _o = CALCULATE ( [Pedidos por robot y hora], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] <> _n )
+			VAR _e = [Pedidos por robot y hora del estudio]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.8l7.4 3.9v8.6L12 20.2l-7.4-3.9V7.7zM4.8 7.8L12 11.6l7.2-3.8M12 11.6v8.4'/></svg></div><div><div class='t'>"
+			& ( IF ( ISBLANK ( _n ), "Pedidos por robot y hora", "Pedidos por hora del " & "R-" & FORMAT ( _n, "00" ) ) )
+			& "</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</b></div></div><div class='uno n'>"
+			& ( IF ( ISBLANK ( _n ), "El estudio decía " & IF ( ISBLANK ( _e ), "–", SUBSTITUTE ( FORMAT ( _e, "#,0.0", "es-ES" ), "-", "−" ) ), "Los demás robots: " & IF ( ISBLANK ( _o ), "–", SUBSTITUTE ( FORMAT ( _o, "#,0.0", "es-ES" ), "-", "−" ) ) ) )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: d01d0519-d734-5029-baf4-2de0630dc374
+
+	/// Robots.
+	measure 'Tarjeta · Robots en servicio' =
+			VAR _n = [Robot elegido]
+			VAR _b = 100 * IF ( ISBLANK ( _n ), CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ) ), CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] = _n ) )
+			VAR _prev = IF ( ISBLANK ( _n ), CALCULATE ( SUM ( 'Registro de robots'[Turnos previstos] ), REMOVEFILTERS ( Robot ) ), CALCULATE ( SUM ( 'Registro de robots'[Turnos previstos] ), REMOVEFILTERS ( Robot ), Robot[Robot] = _n ) )
+			VAR _serv = IF ( ISBLANK ( _n ), CALCULATE ( SUM ( 'Registro de robots'[Turnos en servicio] ), REMOVEFILTERS ( Robot ) ), CALCULATE ( SUM ( 'Registro de robots'[Turnos en servicio] ), REMOVEFILTERS ( Robot ), Robot[Robot] = _n ) )
+			VAR _turnos = CALCULATE ( [Número de turnos], Calendario[Año] = 2026 )
+			VAR _s = DIVIDE ( _serv, _turnos )
+			VAR _p = DIVIDE ( _prev, _turnos )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M9 3.5V8M15 3.5V8M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v3.5'/></svg></div><div><div class='t'>"
+			& ( IF ( ISBLANK ( _n ), "Robots en servicio", "R-" & FORMAT ( _n, "00" ) & " en servicio" ) )
+			& "</div><div class='v'><b>"
+			& ( IF ( _prev > 0, IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0.0", "es-ES" ), "-", "−" ) ), "–" ) )
+			& "<u>%</u></b></div></div><div class='uno n'>"
+			& ( IF ( NOT _prev > 0, "Sin turnos con estos filtros", IF ( ISBLANK ( _n ), IF ( ISBLANK ( _s ), "–", SUBSTITUTE ( FORMAT ( _s, "#,0.0", "es-ES" ), "-", "−" ) ) & " de " & IF ( ABS ( _p - ROUND ( _p, 0 ) ) < 0.00001, IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0", "es-ES" ), "-", "−" ) ), IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0.0", "es-ES" ), "-", "−" ) ) ) & " en un turno normal", _serv & " de " & _prev & " turnos" ) ) )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 6acf4057-f136-52e8-898d-48246b1c12c3
+
+	/// Horas. Una jornada completa son 152 horas al mes.
+	measure 'Tarjeta · Horas ahorradas' =
+			VAR _h = COALESCE ( [Horas ahorradas], 0 )
+			VAR _meses = COUNTROWS ( FILTER ( Calendario, Calendario[Robots] > 0 ) )
+			VAR _p = _h / MAX ( 1, _meses ) / 152
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5'/></svg></div><div><div class='t'>Horas ahorradas</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _h ), "–", SUBSTITUTE ( FORMAT ( _h, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "</b></div></div><div class='uno n'>"
+			& ( IF ( COUNTROWS ( VALUES ( Turno[Turno] ) ) = 4, "Equivalen a " & IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0", "es-ES" ), "-", "−" ) ) & " personas a jornada completa", "Contando todos los turnos" ) )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 41d1ae82-3ca2-504c-8456-79894c004f70
+
+	/// Horas.
+	measure 'Tarjeta · Horas trabajadas por los robots' =
+			VAR _b = COALESCE ( CALCULATE ( [Horas trabajadas por los robots], Calendario[Año] = 2026 ), 0 )
+			VAR _p = DIVIDE ( _b, [Horas de persona 2026] )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='8.5' width='14' height='10.5' rx='3'/><path d='M12 8.5V5.3M3 12.5v3M21 12.5v3M9.8 16h4.4'/><circle cx='12' cy='4.2' r='1.1'/><circle cx='9.3' cy='12.6' r='1' fill='currentColor'/><circle cx='14.7' cy='12.6' r='1' fill='currentColor'/></svg></div><div><div class='t'>Horas trabajadas por los robots</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "</b></div></div><div class='uno n'>"
+			& ( IF ( ISBLANK ( _p ), "Sin turnos con estos filtros", IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0.0", "es-ES" ), "-", "−" ) ) & " por cada hora de persona" ) )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 06f4009a-ea8b-5080-94f1-0d8a323db6c4
+
+	/// Horas.
+	measure 'Tarjeta · Kilómetros por persona y turno' =
+			VAR _b = [Kilómetros por persona y turno 2026]
+			VAR _a = [Kilómetros por persona y turno 2025]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='6.5' cy='18' r='2'/><circle cx='17.5' cy='6' r='2'/><path d='M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5'/></svg></div><div><div class='t'>Kilómetros por persona y turno</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</b>"
+			& ( IF (
+			    ISBLANK ( _a ) || ISBLANK ( _b ),
+			    "",
+			    VAR _q = DIVIDE ( _b, _a ) - 1
+			    VAR _igual = ABS ( _q ) < 0.005
+			    RETURN
+			        "<span class='d " & IF ( _igual, "", IF ( _q < 0, "ok", "mal" ) ) & "'>"
+			            & IF ( _igual, "igual", IF ( _q > 0, "▲ ", "▼ " ) & FORMAT ( 100 * ABS ( _q ), "#,0", "es-ES" ) & " %" ) & "</span>"
+			) )
+			& "</div></div><div class='dos'><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _a, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><i class='b' style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _b, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><span>antes "
+			& ( IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( _a, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: a2a7538b-0bdb-55c3-8179-63701d6eacf2
+
+	/// Horas. No depende del turno.
+	measure 'Tarjeta · Pedidos servidos el mismo día' =
+			VAR _b = [Servidos el mismo día 2026]
+			VAR _a = [Servidos el mismo día 2025]
+			VAR _p = 100 * _b
+			VAR _d = 100 * ( _b - _a )
+			VAR _dd = ABS ( _d )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 6.5h10v10h-10zM13.5 10h4l3 3.2v3.3h-7z'/><circle cx='7.5' cy='17.5' r='1.7'/><circle cx='16.8' cy='17.5' r='1.7'/></svg></div><div><div class='t'>Pedidos servidos el mismo día</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "<u>%</u></b>"
+			& ( IF ( ISBLANK ( _a ) || ISBLANK ( _b ), "", "<span class='d " & IF ( _d >= 0, "ok'>▲ ", "mal'>▼ " ) & IF ( ISBLANK ( _dd ), "–", SUBSTITUTE ( FORMAT ( _dd, "#,0.0", "es-ES" ), "-", "−" ) ) & " puntos</span>" ) )
+			& "</div></div><div class='dos'><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _a, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><i class='b' style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _b, MAX ( _a, _b ) ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i><span>antes "
+			& ( IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( 100 * _a, "#,0.0", "es-ES" ), "-", "−" ) & " %" ) )
+			& "</span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 287c49b8-fa31-5d8a-8241-32a9393b6d25
+
+	/// Rentabilidad.
+	measure 'Tarjeta · Inversión' =
+			VAR _i = [Inversión total]
+			VAR _p = [Presupuesto total]
+			VAR _d = 100 * ( DIVIDE ( _i, _p ) - 1 )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 7.2A6.4 6.4 0 1 0 17.5 16.8M4.5 10.6h8M4.5 13.6h7'/></svg></div><div><div class='t'>Inversión</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _i ), "–", SUBSTITUTE ( FORMAT ( _i, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "<u>€</u></b>"
+			& ( "<span class='d " & IF ( _d > 10, "mal", "avi" ) & "'>+" & IF ( ISBLANK ( _d ), "–", SUBSTITUTE ( FORMAT ( _d, "#,0.0", "es-ES" ), "-", "−" ) ) & " %</span>" )
+			& "</div></div><div class='uno n'>"
+			& ( "Presupuesto: " & IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0", "es-ES" ), "-", "−" ) ) & " €" )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: b8fc3487-9db6-5a9e-ad63-c8d8316ad96f
+
+	/// Rentabilidad. Media de junio a noviembre de 2026.
+	measure 'Tarjeta · Ahorro neto al mes' =
+			VAR _b = [Neto medio]
+			VAR _e = [Neto medio del estudio]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17l5.5-5.5 3.5 3.5L20 8M15 8h5v5'/></svg></div><div><div class='t'>Ahorro neto al mes</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( _b, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "<u>€</u></b></div></div><div class='uno n'>"
+			& ( "El estudio decía " & IF ( ISBLANK ( _e ), "–", SUBSTITUTE ( FORMAT ( _e, "#,0", "es-ES" ), "-", "−" ) ) & " €" )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: ab6d71cb-d949-520d-8d34-722bbe21fdeb
+
+	/// Rentabilidad.
+	measure 'Tarjeta · Recuperado hasta noviembre' =
+			VAR _r = CALCULATE ( [Recuperado], REMOVEFILTERS ( Calendario ) )
+			VAR _i = [Inversión total]
+			VAR _p = 100 * DIVIDE ( _r, _i )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4h4'/></svg></div><div><div class='t'>Recuperado hasta noviembre</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "<u>%</u></b>"
+			& ( "<span class='n'>" & IF ( ISBLANK ( _r ), "–", SUBSTITUTE ( FORMAT ( _r, "#,0", "es-ES" ), "-", "−" ) ) & " €" & "</span>" )
+			& "</div></div><div class='uno'><i><i style='width:"
+			& ( FORMAT ( 100 * MAX ( 0, MIN ( 1, DIVIDE ( _r, _i ) ) ), "0.0", "en-US" ) & "%" )
+			& "'></i></i></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: b68390d4-400a-544e-908c-3723587b2a96
+
+	/// Rentabilidad.
+	measure 'Tarjeta · Se recupera en' =
+			VAR _m = [Meses hasta recuperar]
+			VAR _e = [Meses hasta recuperar del estudio]
+			VAR _f = EDATE ( DATE ( 2026, 2, 1 ), _e )
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14' rx='2.4'/><path d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/></svg></div><div><div class='t'>Se recupera en</div><div class='v'><b>"
+			& ( IF ( ISBLANK ( _m ), "nunca", VAR _g = EDATE ( DATE ( 2026, 2, 1 ), _m ) RETURN MID ( "enefebmarabrmayjunjulagosepoctnovdic", 3 * MONTH ( _g ) - 2, 3 ) & " " & YEAR ( _g ) ) )
+			& "</b></div></div><div class='uno n'>"
+			& ( IF ( ISBLANK ( _e ), "El estudio tampoco lo recupera", "El estudio decía " & PATHITEM ( "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre", MONTH ( _f ) ) & " de " & YEAR ( _f ) ) )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 56e94a9d-5c62-5dca-9baf-e87e4adbff71
+
+	/// Rentabilidad.
+	measure 'Tarjeta · Resultado a cinco años' =
+			VAR _b = [Resultado a cinco años]
+			VAR _c = ABS ( _b )
+			VAR _t = [TIR]
+			RETURN
+			( [Estilo de las tarjetas] )
+			& "<div class='k p'><div class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5.5 20.5V4M5.5 5h12l-2.6 4 2.6 4h-12'/></svg></div><div><div class='t'>Resultado a cinco años</div><div class='v'><b>"
+			& ( IF ( _b > 0, "+", "−" ) & IF ( ISBLANK ( _c ), "–", SUBSTITUTE ( FORMAT ( _c, "#,0", "es-ES" ), "-", "−" ) ) )
+			& "<u>€</u></b></div></div><div class='uno n'>"
+			& ( IF ( ISBLANK ( _t ), "No se recupera en cinco años", "Rentabilidad del " & IF ( ISBLANK ( _t ), "–", SUBSTITUTE ( FORMAT ( 100 * _t, "#,0", "es-ES" ), "-", "−" ) & " %" ) & " al año (TIR)" ) )
+			& "</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 725d9cd5-0784-5d69-8188-5c685ba56786
+
+	/// Resumen. Cambia con los supuestos de Rentabilidad.
+	measure 'Decisión · Más robots' =
+			VAR _t = ADDCOLUMNS ( ALL ( Opciones ), "@c", [Coste de cada pedido de más] )
+			VAR _mejor = TOPN ( 1, _t, [@c], ASC, Opciones[Orden], ASC )
+			VAR _tipo = MAXX ( _mejor, Opciones[Tipo] )
+			VAR _n = MAXX ( _mejor, Opciones[Robots nuevos] )
+			VAR _m = [Meses que aguanta la nave]
+			VAR _f = EDATE ( DATE ( 2026, 11, 1 ), _m )
+			RETURN
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:grid;grid-template-columns:38px 1fr 20px;gap:13px;align-items:center;padding:4px 11px}.i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#E4F4EE;color:#005442}.i svg{width:21px}.i.a{background:#FCF0DE;color:#8A5A00}.k>" & "svg{width:18px;color:#7A868A}b{font-weight:600;font-size:16.5px;display:block;line-height:1.25}span{font-size:15px;color:#5B676B;line-height:1.28;display:block;text-wrap:balance}@media (max-width:450px){.k{grid-template-columns:1fr 16px;gap:8px;padding:6px 10px 6px 13px}.i{display:none}b{font-size:15px}span{font-size:13.5px;text-wrap:pretty}}</style><div class='k'><div class='i'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='" & "round'><rect x='5' y='8.5' width='14' height='10.5' rx='3'/><path d='M12 8.5V5.3M3 12.5v3M21 12.5v3M9.8 16h4.4'/><circle cx='12' cy='4.2' r='1.1'/><circle cx='9.3' cy='12.6' r='1' fill='currentColor'/><circle cx='14.7' cy='12.6' r='1' fill='currentColor'/></svg></div><div><b>"
+			& ( IF ( _tipo = "Robots", "Estudiar " & _n & " robots más", "No comprar más robots por ahora" ) )
+			& "</b><span>"
+			& ( "La nave aguanta " & IF ( ISBLANK ( _m ), "más de seis años", "hasta " & PATHITEM ( "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre", MONTH ( _f ) ) & " de " & YEAR ( _f ) ) & ". Después, " & SWITCH ( _tipo, "Robots", "con estos supuestos, comprar robots", "Noche", "abrir una noche a la semana", "poner una persona más por turno" ) & " sale más barato" )
+			& "</span></div><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5.5l6.5 6.5L9 18.5'/></svg></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: ed3f3c66-6dc8-511d-b407-92ed79910e86
+
+	/// Resumen. No depende de los filtros.
+	measure 'Decisión · R-07' =
+			VAR _a = 1 - CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Turno ), REMOVEFILTERS ( Robot ), Calendario[Periodo] >= 202609, Robot[Robot] = 7 )
+			VAR _b = 1 - CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Turno ), REMOVEFILTERS ( Robot ), Calendario[Periodo] >= 202609, Robot[Robot] <> 7 )
+			RETURN
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:grid;grid-template-columns:38px 1fr 20px;gap:13px;align-items:center;padding:4px 11px}.i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#E4F4EE;color:#005442}.i svg{width:21px}.i.a{background:#FCF0DE;color:#8A5A00}.k>" & "svg{width:18px;color:#7A868A}b{font-weight:600;font-size:16.5px;display:block;line-height:1.25}span{font-size:15px;color:#5B676B;line-height:1.28;display:block;text-wrap:balance}@media (max-width:450px){.k{grid-template-columns:1fr 16px;gap:8px;padding:6px 10px 6px 13px}.i{display:none}b{font-size:15px}span{font-size:13.5px;text-wrap:pretty}}</style><div class='k'><div class='i a'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin" & "='round'><path d='M14.8 6.2a4 4 0 0 1 5 5l-2.7-.7-1.6-1.6zM15.5 9.8L6.3 19a1.9 1.9 0 0 1-2.7-2.7l9.2-9.2'/></svg></div><div><b>Llevar el R-07 al servicio técnico</b><span>"
+			& ( "Averiado en el " & IF ( ISBLANK ( _a ), "–", SUBSTITUTE ( FORMAT ( 100 * _a, "#,0", "es-ES" ), "-", "−" ) & " %" ) & " de sus turnos desde septiembre; el resto, en el " & IF ( ISBLANK ( _b ), "–", SUBSTITUTE ( FORMAT ( 100 * _b, "#,0", "es-ES" ), "-", "−" ) & " %" ) )
+			& "</span></div><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5.5l6.5 6.5L9 18.5'/></svg></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: fd3b0127-a1e2-529e-9045-70de78bdda30
+
+	/// Resumen. No depende de los filtros.
+	measure 'Decisión · La noche' =
+			VAR _b = CALCULATE ( [Número de turnos], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Turno ), Calendario[Año] = 2026, Calendario[Número de mes] >= 6 && Calendario[Número de mes] <= 11, Turno[Turno] = "Noche" )
+			VAR _a = CALCULATE ( [Número de turnos], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Turno ), Calendario[Año] = 2025, Calendario[Número de mes] >= 6 && Calendario[Número de mes] <= 11, Turno[Turno] = "Noche" )
+			VAR _c = 48 * [Precio de la hora]
+			RETURN
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:grid;grid-template-columns:38px 1fr 20px;gap:13px;align-items:center;padding:4px 11px}.i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#E4F4EE;color:#005442}.i svg{width:21px}.i.a{background:#FCF0DE;color:#8A5A00}.k>" & "svg{width:18px;color:#7A868A}b{font-weight:600;font-size:16.5px;display:block;line-height:1.25}span{font-size:15px;color:#5B676B;line-height:1.28;display:block;text-wrap:balance}@media (max-width:450px){.k{grid-template-columns:1fr 16px;gap:8px;padding:6px 10px 6px 13px}.i{display:none}b{font-size:15px}span{font-size:13.5px;text-wrap:pretty}}</style><div class='k'><div class='i'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='" & "round'><path d='M19 14.2A7.6 7.6 0 0 1 9.8 5a7.6 7.6 0 1 0 9.2 9.2z'/></svg></div><div><b>Dejar la noche solo para los picos</b><span>"
+			& ( _b & " noches entre junio y noviembre; en 2025 fueron " & _a & ". Cada una cuesta " & IF ( ISBLANK ( _c ), "–", SUBSTITUTE ( FORMAT ( _c, "#,0", "es-ES" ), "-", "−" ) ) & " €" )
+			& "</span></div><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5.5l6.5 6.5L9 18.5'/></svg></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: ac5a22da-aa0d-55d3-aab4-d8e0a94e095a
+
+	/// Robots. El robot elegido o, si no hay ninguno, el que menos ha estado en servicio.
+	measure 'Ficha del robot' =
+			VAR _n = [Robot destacado]
+			VAR _elegido = NOT ISBLANK ( [Robot elegido] )
+			VAR _prev = CALCULATE ( SUM ( 'Registro de robots'[Turnos previstos] ), REMOVEFILTERS ( Robot ), Robot[Robot] = _n )
+			VAR _faltas = _prev - CALCULATE ( SUM ( 'Registro de robots'[Turnos en servicio] ), REMOVEFILTERS ( Robot ), Robot[Robot] = _n )
+			VAR _s = IF ( ISBLANK ( _n ), CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ) ), CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] = _n ) )
+			VAR _so = CALCULATE ( [Robots en servicio], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] <> _n )
+			VAR _p = IF ( ISBLANK ( _n ), CALCULATE ( [Pedidos por robot y hora], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ) ), CALCULATE ( [Pedidos por robot y hora], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] = _n ) )
+			VAR _po = CALCULATE ( [Pedidos por robot y hora], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] <> _n )
+			VAR _e = IF ( ISBLANK ( _n ), CALCULATE ( [Minutos esperando], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ) ), CALCULATE ( [Minutos esperando], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] = _n ) )
+			VAR _eo = CALCULATE ( [Minutos esperando], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] <> _n )
+			VAR _x = IF ( ISBLANK ( _n ), CALCULATE ( [Minutos atascado], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ) ), CALCULATE ( [Minutos atascado], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] = _n ) )
+			VAR _xo = CALCULATE ( [Minutos atascado], REMOVEFILTERS ( Robot ), REMOVEFILTERS ( Escena ), Robot[Robot] <> _n )
+			VAR _mal = _s < 0.9
+			VAR _primero = MINX ( FILTER ( Calendario, Calendario[Robots] > 0 ), Calendario[Número de mes] )
+			VAR _ultimo = MAXX ( FILTER ( Calendario, Calendario[Robots] > 0 ), Calendario[Número de mes] )
+			VAR _frase =
+			    IF ( _elegido, "", "Es el que menos ha estado en servicio. " )
+			        & IF (
+			            _mal,
+			            "Se ha perdido " & _faltas & " de sus " & _prev & " turnos" & IF ( _n = 7 && _ultimo > 8, IF ( _primero < 9, ", casi todos desde septiembre", "" ) & ", por la batería", "" ) & ".",
+			            "Ha faltado a " & _faltas & " de sus " & _prev & " turnos."
+			        )
+			RETURN
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{padding:15px 17px}h2{font-size:18.5px;font-weight:600;line-height:1.25;display:flex;justify-content:space-between;align-items:baseline}.e{font-size:14px;font-weight:600;padding:3px 10px;border-radius:8px;background:#E4F4EE;color:#00684F}.e.a{background:#FCF0DE;co" & "lor:#7A4F00}p{font-size:15.5px;line-height:1.45;color:#5B676B;margin-top:4px!important}.f{display:grid;grid-template-columns:.92fr 1.2fr 1.02fr 1.02fr;gap:1px;background:#EDF1F2;border:1px solid #E0E7E9;border-radius:12px;overflow:hidden;margin-top:11px!important}.f.t{grid-template-columns:.8fr 1fr 1.25fr}.f div{background:#fff;padding:9px 12px 10px}.f span{display:block;font-size:15px;color:#5B676B}.f b{font-size:22px;font-weight:600;line-height:1.25;display:block}.f small{font-size:14.5px;colo" & "r:#5B676B;display:block}@media (max-width:450px){.k{padding:12px 13px}h2{font-size:16.5px}p{font-size:14.5px}.f{grid-template-columns:1fr 1fr}.f.t{grid-template-columns:1fr}.f div{padding:7px 10px}.f span{font-size:14px}.f small{font-size:13.5px}.f.t div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.f.t b{font-size:18px;white-space:nowrap}}</style><div class='k'>"
+			& ( IF ( NOT _prev > 0, "<h2>Sin robots trabajando</h2><p>Con estos filtros no hubo ningún turno con robots. Prueba con otro mes u otro turno.</p>", "<h2><span>"
+			& ( "R-" & FORMAT ( _n, "00" ) )
+			& "</span><span class='e"
+			& ( IF ( _mal, " a'>Revisar", "'>Bien" ) )
+			& "</span></h2><p>"
+			& ( _frase )
+			& "</p><div class='f'><div><span>En servicio</span><b>"
+			& ( IF ( ISBLANK ( _s ), "–", SUBSTITUTE ( FORMAT ( 100 * _s, "#,0", "es-ES" ), "-", "−" ) & " %" ) )
+			& "</b><small>el resto, "
+			& ( IF ( ISBLANK ( _so ), "–", SUBSTITUTE ( FORMAT ( 100 * _so, "#,0", "es-ES" ), "-", "−" ) & " %" ) )
+			& "</small></div><div><span>Pedidos por hora</span><b>"
+			& ( IF ( ISBLANK ( _p ), "–", SUBSTITUTE ( FORMAT ( _p, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</b><small>el resto, "
+			& ( IF ( ISBLANK ( _po ), "–", SUBSTITUTE ( FORMAT ( _po, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</small></div><div><span>Esperando</span><b>"
+			& ( IF ( ISBLANK ( _e ), "–", SUBSTITUTE ( FORMAT ( _e, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& " min</b><small>el resto, "
+			& ( IF ( ISBLANK ( _eo ), "–", SUBSTITUTE ( FORMAT ( _eo, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</small></div><div><span>Atascado</span><b>"
+			& ( IF ( ISBLANK ( _x ), "–", SUBSTITUTE ( FORMAT ( _x, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& " min</b><small>el resto, "
+			& ( IF ( ISBLANK ( _xo ), "–", SUBSTITUTE ( FORMAT ( _xo, "#,0.0", "es-ES" ), "-", "−" ) ) )
+			& "</small></div></div>" ) )
+			& "</div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: ceaaa893-4a56-54ad-aca5-b44dc0d1b5b9
+
+	/// Horas. Minutos de cada hora, 2026 menos 2025.
+	measure 'Qué ha cambiado en la hora' =
+			VAR _hay = [Horas de persona 2026] > 0 && [Horas de persona 2025] > 0
+			VAR _a = CALCULATE ( [Minutos andando], Calendario[Año] = 2026 ) - CALCULATE ( [Minutos andando], Calendario[Año] = 2025 )
+			VAR _c = CALCULATE ( [Minutos cogiendo artículos], Calendario[Año] = 2026 ) - CALCULATE ( [Minutos cogiendo artículos], Calendario[Año] = 2025 )
+			VAR _r = CALCULATE ( [Minutos en el puesto o esperando], Calendario[Año] = 2026 ) - CALCULATE ( [Minutos en el puesto o esperando], Calendario[Año] = 2025 )
+			RETURN
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{padding:15px 17px}h2{font-size:18.5px;font-weight:600;line-height:1.25;display:flex;justify-content:space-between;align-items:baseline}.e{font-size:14px;font-weight:600;padding:3px 10px;border-radius:8px;background:#E4F4EE;color:#00684F}.e.a{background:#FCF0DE;co" & "lor:#7A4F00}p{font-size:15.5px;line-height:1.45;color:#5B676B;margin-top:4px!important}.f{display:grid;grid-template-columns:.92fr 1.2fr 1.02fr 1.02fr;gap:1px;background:#EDF1F2;border:1px solid #E0E7E9;border-radius:12px;overflow:hidden;margin-top:11px!important}.f.t{grid-template-columns:.8fr 1fr 1.25fr}.f div{background:#fff;padding:9px 12px 10px}.f span{display:block;font-size:15px;color:#5B676B}.f b{font-size:22px;font-weight:600;line-height:1.25;display:block}.f small{font-size:14.5px;colo" & "r:#5B676B;display:block}@media (max-width:450px){.k{padding:12px 13px}h2{font-size:16.5px}p{font-size:14.5px}.f{grid-template-columns:1fr 1fr}.f.t{grid-template-columns:1fr}.f div{padding:7px 10px}.f span{font-size:14px}.f small{font-size:13.5px}.f.t div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.f.t b{font-size:18px;white-space:nowrap}}</style><div class='k'><h2>Qué ha cambiado en cada hora</h2>"
+			& ( IF ( _hay, "<div class='f t'><div><span>Andando</span><b>"
+			& ( IF ( _a > 0, "+", "−" ) & FORMAT ( ABS ( _a ), "#,0.0", "es-ES" ) & " min" )
+			& "</b></div><div><span>Cogiendo artículos</span><b>"
+			& ( IF ( _c > 0, "+", "−" ) & FORMAT ( ABS ( _c ), "#,0.0", "es-ES" ) & " min" )
+			& "</b></div><div><span>En el puesto o esperando</span><b>"
+			& ( IF ( _r > 0, "+", "−" ) & FORMAT ( ABS ( _r ), "#,0.0", "es-ES" ) & " min" )
+			& "</b></div></div>" ) )
+			& "<p style='margin-top:12px!important'>El trayecto hasta el puesto de empaquetado lo hacen ahora los robots.</p><p>Las personas se miden siempre en conjunto. Las cámaras guardan posiciones, sin caras ni nombres.</p></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 634f8820-710a-50c3-b94f-314fe5735443
+
+	/// Título de la página, lo que se está comparando y los filtros elegidos.
+	measure 'Cabecera · Resumen' =
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:flex;align-items:center;justify-content:space-between;gap:24px}h1{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.2px}p{font-size:16px;color:#5B676B;margin-top:3px!important}.c{display:flex;gap:10px;flex:none}.c span{height:42px;padding:0" & " 14px;border-radius:11px;background:#fff;border:1px solid #E0E7E9;display:flex;align-items:center;gap:9px;font-size:15.5px;white-space:nowrap}.c svg{width:18px;height:18px;color:#5B676B;flex:none}.m{display:none!important}@media (max-width:600px){.k{display:block}h1{font-size:23px}p{font-size:14px;line-height:1.35}.c{position:absolute;left:0;right:0;bottom:0;gap:8px}.c span{height:38px;padding:0 12px;font-size:14px;flex:1}.c .e{display:none}.c .m{display:flex!important}.c .q{flex:0 0 42px;justif" & "y-content:center}}</style><div class='k'><div><h1>Resultado de los 20 robots</h1><p>"
+			& ( [Frase de la comparación] )
+			& "</p></div><div class='c'><span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14' rx='2.4'/><path d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/></svg>"
+			& ( [Periodo corto] )
+			& "</span><span class='e'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>"
+			& ( [Turnos elegidos] )
+			& "</span><span class='m q'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg></span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 29ff920b-00cd-55e1-ac9e-4ab67a7a9c94
+
+	/// El dibujo de la barra de la izquierda. Encima van botones transparentes.
+	measure 'Navegación · Resumen' = "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.b{position:absolute;left:8px;width:83px;height:67px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 8px;font-size:13px;line-height:1.3;color:#5B676B}.b svg{width:25px;height:25px}.si{background:#E4F4EE;color:#005442;f" & "ont-weight:600}.m{background:#005442;color:#fff;font-weight:600}.c{display:none}@media (min-width:200px){.k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}.b{position:static;width:auto;height:auto;border-radius:9px;font-size:13.5px;justify-content:center;padding:0}.b svg,.m,.o,.l{display:none}.c{display:inline}.si{background:#005442;color:#fff}}</style><div class='k'><div class='b m' style='top:18px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1" & ".7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M4 12h16M4 17h16'/></svg>Menú</div><div class='b si' style='top:105px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='9' rx='1.6'/><rect x='13' y='4' width='7' height='5' rx='1.6'/><rect x='4' y='15' width='7' height='5' rx='1.6'/><rect x='13' y='11' width='7' height='9' rx='1.6'/></svg>Resumen</div><div class='b' sty" & "le='top:178px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='8.5' width='14' height='10.5' rx='3'/><path d='M12 8.5V5.3M3 12.5v3M21 12.5v3M9.8 16h4.4'/><circle cx='12' cy='4.2' r='1.1'/><circle cx='9.3' cy='12.6' r='1' fill='currentColor'/><circle cx='14.7' cy='12.6' r='1' fill='currentColor'/></svg>Robots</div><div class='b' style='top:251px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' s" & "troke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>Horas</div><div class='b' style='top:324px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 7.2A6.4 6.4 0 1 0 17.5 16.8M4.5 10.6h8M4.5 13.6h7'/></svg><span class='l'>Rentabilidad</span><span class='c'>Dinero</span></div><div class='b o' style='top:995px'><svg viewBox='0 0 24 " & "24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg>Datos</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 3bb165ea-0538-5697-8f92-e3ba5658a2f7
+
+	/// Título de la página, lo que se está comparando y los filtros elegidos.
+	measure 'Cabecera · Robots' =
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:flex;align-items:center;justify-content:space-between;gap:24px}h1{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.2px}p{font-size:16px;color:#5B676B;margin-top:3px!important}.c{display:flex;gap:10px;flex:none}.c span{height:42px;padding:0" & " 14px;border-radius:11px;background:#fff;border:1px solid #E0E7E9;display:flex;align-items:center;gap:9px;font-size:15.5px;white-space:nowrap}.c svg{width:18px;height:18px;color:#5B676B;flex:none}.m{display:none!important}@media (max-width:600px){.k{display:block}h1{font-size:23px}p{font-size:14px;line-height:1.35}.c{position:absolute;left:0;right:0;bottom:0;gap:8px}.c span{height:38px;padding:0 12px;font-size:14px;flex:1}.c .e{display:none}.c .m{display:flex!important}.c .q{flex:0 0 42px;justif" & "y-content:center}}</style><div class='k'><div><h1>Cómo trabajan los robots</h1><p>"
+			& ( [Frase de la comparación] )
+			& "</p></div><div class='c'><span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14' rx='2.4'/><path d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/></svg>"
+			& ( [Periodo corto] )
+			& "</span><span class='e'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>"
+			& ( [Turnos y robot elegidos] )
+			& "</span><span class='m q'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg></span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 8b378374-ed7f-50d2-b626-8fe61edac429
+
+	/// El dibujo de la barra de la izquierda. Encima van botones transparentes.
+	measure 'Navegación · Robots' = "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.b{position:absolute;left:8px;width:83px;height:67px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 8px;font-size:13px;line-height:1.3;color:#5B676B}.b svg{width:25px;height:25px}.si{background:#E4F4EE;color:#005442;f" & "ont-weight:600}.m{background:#005442;color:#fff;font-weight:600}.c{display:none}@media (min-width:200px){.k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}.b{position:static;width:auto;height:auto;border-radius:9px;font-size:13.5px;justify-content:center;padding:0}.b svg,.m,.o,.l{display:none}.c{display:inline}.si{background:#005442;color:#fff}}</style><div class='k'><div class='b m' style='top:18px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1" & ".7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M4 12h16M4 17h16'/></svg>Menú</div><div class='b' style='top:105px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='9' rx='1.6'/><rect x='13' y='4' width='7' height='5' rx='1.6'/><rect x='4' y='15' width='7' height='5' rx='1.6'/><rect x='13' y='11' width='7' height='9' rx='1.6'/></svg>Resumen</div><div class='b si' sty" & "le='top:178px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='8.5' width='14' height='10.5' rx='3'/><path d='M12 8.5V5.3M3 12.5v3M21 12.5v3M9.8 16h4.4'/><circle cx='12' cy='4.2' r='1.1'/><circle cx='9.3' cy='12.6' r='1' fill='currentColor'/><circle cx='14.7' cy='12.6' r='1' fill='currentColor'/></svg>Robots</div><div class='b' style='top:251px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' s" & "troke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>Horas</div><div class='b' style='top:324px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 7.2A6.4 6.4 0 1 0 17.5 16.8M4.5 10.6h8M4.5 13.6h7'/></svg><span class='l'>Rentabilidad</span><span class='c'>Dinero</span></div><div class='b o' style='top:995px'><svg viewBox='0 0 24 " & "24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg>Datos</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: afaa938a-9218-5df0-8cdb-1012313858a9
+
+	/// Título de la página, lo que se está comparando y los filtros elegidos.
+	measure 'Cabecera · Horas' =
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:flex;align-items:center;justify-content:space-between;gap:24px}h1{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.2px}p{font-size:16px;color:#5B676B;margin-top:3px!important}.c{display:flex;gap:10px;flex:none}.c span{height:42px;padding:0" & " 14px;border-radius:11px;background:#fff;border:1px solid #E0E7E9;display:flex;align-items:center;gap:9px;font-size:15.5px;white-space:nowrap}.c svg{width:18px;height:18px;color:#5B676B;flex:none}.m{display:none!important}@media (max-width:600px){.k{display:block}h1{font-size:23px}p{font-size:14px;line-height:1.35}.c{position:absolute;left:0;right:0;bottom:0;gap:8px}.c span{height:38px;padding:0 12px;font-size:14px;flex:1}.c .e{display:none}.c .m{display:flex!important}.c .q{flex:0 0 42px;justif" & "y-content:center}}</style><div class='k'><div><h1>Horas del equipo</h1><p>"
+			& ( [Frase de la comparación] )
+			& "</p></div><div class='c'><span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='5.5' width='16' height='14' rx='2.4'/><path d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/></svg>"
+			& ( [Periodo corto] )
+			& "</span><span class='e'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>"
+			& ( [Turnos elegidos] )
+			& "</span><span class='m q'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg></span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 00f6ac77-9a7a-5d45-b4c5-e85c90ac4c63
+
+	/// El dibujo de la barra de la izquierda. Encima van botones transparentes.
+	measure 'Navegación · Horas' = "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.b{position:absolute;left:8px;width:83px;height:67px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 8px;font-size:13px;line-height:1.3;color:#5B676B}.b svg{width:25px;height:25px}.si{background:#E4F4EE;color:#005442;f" & "ont-weight:600}.m{background:#005442;color:#fff;font-weight:600}.c{display:none}@media (min-width:200px){.k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}.b{position:static;width:auto;height:auto;border-radius:9px;font-size:13.5px;justify-content:center;padding:0}.b svg,.m,.o,.l{display:none}.c{display:inline}.si{background:#005442;color:#fff}}</style><div class='k'><div class='b m' style='top:18px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1" & ".7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M4 12h16M4 17h16'/></svg>Menú</div><div class='b' style='top:105px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='9' rx='1.6'/><rect x='13' y='4' width='7' height='5' rx='1.6'/><rect x='4' y='15' width='7' height='5' rx='1.6'/><rect x='13' y='11' width='7' height='9' rx='1.6'/></svg>Resumen</div><div class='b' style=" & "'top:178px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='8.5' width='14' height='10.5' rx='3'/><path d='M12 8.5V5.3M3 12.5v3M21 12.5v3M9.8 16h4.4'/><circle cx='12' cy='4.2' r='1.1'/><circle cx='9.3' cy='12.6' r='1' fill='currentColor'/><circle cx='14.7' cy='12.6' r='1' fill='currentColor'/></svg>Robots</div><div class='b si' style='top:251px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' s" & "troke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>Horas</div><div class='b' style='top:324px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 7.2A6.4 6.4 0 1 0 17.5 16.8M4.5 10.6h8M4.5 13.6h7'/></svg><span class='l'>Rentabilidad</span><span class='c'>Dinero</span></div><div class='b o' style='top:995px'><svg viewBox='0 0 24 " & "24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg>Datos</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: e2175967-8eea-5282-a8ef-04b0a420e2e9
+
+	/// Título de la página, lo que se está comparando y los filtros elegidos.
+	measure 'Cabecera · Rentabilidad' =
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{display:flex;align-items:center;justify-content:space-between;gap:24px}h1{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.2px}p{font-size:16px;color:#5B676B;margin-top:3px!important}.c{display:flex;gap:10px;flex:none}.c span{height:42px;padding:0" & " 14px;border-radius:11px;background:#fff;border:1px solid #E0E7E9;display:flex;align-items:center;gap:9px;font-size:15.5px;white-space:nowrap}.c svg{width:18px;height:18px;color:#5B676B;flex:none}.m{display:none!important}@media (max-width:600px){.k{display:block}h1{font-size:23px}p{font-size:14px;line-height:1.35}.c{position:absolute;left:0;right:0;bottom:0;gap:8px}.c span{height:38px;padding:0 12px;font-size:14px;flex:1}.c .e{display:none}.c .m{display:flex!important}.c .q{flex:0 0 42px;justif" & "y-content:center}}</style><div class='k'><div><h1>Coste y rentabilidad</h1><p>Desde marzo de 2026, cuando llegaron los primeros. Nave y cifras ficticias</p></div><div class='c'><span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6h16M7 12h10M10 18h4'/></svg><i class='e' style='font-style:normal'>"
+			& ( [Supuestos elegidos] )
+			& "</i><i class='m' style='font-style:normal'>Supuestos</i></span><span class='m q'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg></span></div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 113d44a6-5ba3-51b8-b54d-a4c7187fda43
+
+	/// El dibujo de la barra de la izquierda. Encima van botones transparentes.
+	measure 'Navegación · Rentabilidad' = "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.b{position:absolute;left:8px;width:83px;height:67px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 0 8px;font-size:13px;line-height:1.3;color:#5B676B}.b svg{width:25px;height:25px}.si{background:#E4F4EE;color:#005442;f" & "ont-weight:600}.m{background:#005442;color:#fff;font-weight:600}.c{display:none}@media (min-width:200px){.k{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}.b{position:static;width:auto;height:auto;border-radius:9px;font-size:13.5px;justify-content:center;padding:0}.b svg,.m,.o,.l{display:none}.c{display:inline}.si{background:#005442;color:#fff}}</style><div class='k'><div class='b m' style='top:18px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1" & ".7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M4 12h16M4 17h16'/></svg>Menú</div><div class='b' style='top:105px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='7' height='9' rx='1.6'/><rect x='13' y='4' width='7' height='5' rx='1.6'/><rect x='4' y='15' width='7' height='5' rx='1.6'/><rect x='13' y='11' width='7' height='9' rx='1.6'/></svg>Resumen</div><div class='b' style=" & "'top:178px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='8.5' width='14' height='10.5' rx='3'/><path d='M12 8.5V5.3M3 12.5v3M21 12.5v3M9.8 16h4.4'/><circle cx='12' cy='4.2' r='1.1'/><circle cx='9.3' cy='12.6' r='1' fill='currentColor'/><circle cx='14.7' cy='12.6' r='1' fill='currentColor'/></svg>Robots</div><div class='b' style='top:251px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stro" & "ke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 7.4V12l3.2 2'/></svg>Horas</div><div class='b si' style='top:324px'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 7.2A6.4 6.4 0 1 0 17.5 16.8M4.5 10.6h8M4.5 13.6h7'/></svg><span class='l'>Rentabilidad</span><span class='c'>Dinero</span></div><div class='b o' style='top:995px'><svg viewBox='0 0 24 " & "24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.2'/><path d='M12 11v5M12 8v.1'/></svg>Datos</div></div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: 370a05c5-d992-55e4-b957-6fec37146190
+
+	/// Panel «Datos»: qué es ficticio, qué es supuesto y cómo se calcula.
+	measure 'De dónde sale todo' =
+			VAR _n = CALCULATE ( COUNTROWS ( Registro ), REMOVEFILTERS () )
+			RETURN
+			"<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}.k{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:hidden;font-family:'Segoe UI',sans-serif;color:#15211E}.k,.k *{box-sizing:border-box;margin:0}.k{overflow:auto;font-size:15.5px;line-height:1.5;color:#5B676B}.k p{margin-bottom:14px!important}b{color:#15211E;font-weight:600;display:block}</style><div class='k'><p><b>La nave es ficticia</b>Seis pasillos, cuatro puestos y seis personas por turno. Los pedidos, " & "los robots y sus atascos salen de una simulación hecha para este informe, con "
+			& ( IF ( ISBLANK ( _n ), "–", SUBSTITUTE ( FORMAT ( _n, "#,0", "es-ES" ), "-", "−" ) ) )
+			& " turnos entre enero de 2025 y noviembre de 2026.</p><p><b>Cómo se mide</b>Ocho cámaras 3D con IA siguen a robots y personas. Guardan cinco posiciones por segundo, sin caras ni nombres. Llevan puestas desde diciembre de 2024, para medir antes y después.</p><p><b>Antes y después</b>Los 20 robots llegaron entre marzo y mayo de 2026. Se comparan los meses con los 20 con los mismos meses de 2025.</p><p><b>El dinero</b>La hora cuesta 26,42 €, la media de España en el tercer trimestre de 2026 según el " & "INE (ine.es/dyngs/Prensa/ETCL3T26.htm). Los 30.000 € por robot, el 20 % al año de mantenimiento y las demás partidas son supuestos. En Rentabilidad se pueden cambiar los que mueven el ahorro. El coste por pedido incluye la inversión repartida en los años de vida de los robots.</p><p><b>Qué cuenta como ahorro</b>Las horas que esos pedidos habrían necesitado al ritmo de 2025, menos las trabajadas. No incluye plus de noche ni el valor de servir antes. Una jornada completa son 152 horas al mes.</p><" & "/div>"
+		displayFolder: 8 Tarjetas
+		lineageTag: c92c7915-08d9-5b67-8d5b-892d5cdc4396
+
+	column Oculta
+		isHidden
+		lineageTag: a7fcb21b-1873-57e4-a433-881c18e359dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Oculta]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "Oculta", BLANK () )
+

@@ -1,0 +1,34 @@
+/// Las filas de la tabla de rentabilidad. El total es el resultado.
+table Conceptos
+	lineageTag: 8ccb9088-2957-5d7b-8a3f-4c63d62171fb
+
+	column Concepto
+		dataType: string
+		lineageTag: 8438467f-4468-512a-b1e7-bbe32eeba2b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eda87bbf-e21a-5a13-889a-d659448d282d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = User
+
+	partition Conceptos = calculated
+		mode: import
+		source =
+				DATATABLE ( "Concepto", STRING, "Orden", INTEGER, {
+					{ "Ahorro en horas", 1 },
+					{ "Mantener los robots", 2 },
+					{ "Inversión", 3 }
+				} )
+

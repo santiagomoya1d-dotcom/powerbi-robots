@@ -1,0 +1,136 @@
+/// Una fila por turno trabajado, de enero de 2025 a noviembre de 2026: pedidos, horas, kilómetros y lo que hicieron los robots. Datos ficticios.
+table Registro
+	lineageTag: ce22e8b1-a500-5516-a1ae-da8eab1c6428
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 234c2432-d906-534d-a89a-a7b0573684ec
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 576d8e94-01f4-55b1-bc4a-d2a473269314
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = User
+
+	column Turno
+		dataType: string
+		lineageTag: 1b8fed62-6376-55d0-a9d7-6c2b3d5169ea
+		summarizeBy: none
+		sourceColumn: Turno
+
+		annotation SummarizationSetBy = User
+
+	column 'Robots previstos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ac16919-cf7d-53bb-9865-548ba21acaf1
+		summarizeBy: none
+		sourceColumn: Robots previstos
+
+		annotation SummarizationSetBy = User
+
+	column 'Robots en servicio'
+		dataType: int64
+		formatString: 0
+		lineageTag: a3a91db7-501b-5259-8d18-03e002290aec
+		summarizeBy: none
+		sourceColumn: Robots en servicio
+
+		annotation SummarizationSetBy = User
+
+	column Pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 27a97661-b9c1-5115-a819-7676ec814578
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas activas'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5d11b928-a952-5437-bb9d-f95ffa703cad
+		summarizeBy: none
+		sourceColumn: Horas activas
+
+		annotation SummarizationSetBy = User
+
+	column Kilómetros
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 30e1d3d9-2d26-5635-bd18-b3b9e166655e
+		summarizeBy: none
+		sourceColumn: Kilómetros
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas andando'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f00a7756-e66c-588e-937c-a7534a121277
+		summarizeBy: none
+		sourceColumn: Horas andando
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas cogiendo'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7caf66d2-a63f-565d-a126-764ffa11231c
+		summarizeBy: none
+		sourceColumn: Horas cogiendo
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas de robot trabajando'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 217ba1f1-78f3-5dee-ab19-693a15a007d9
+		summarizeBy: none
+		sourceColumn: Horas de robot trabajando
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas de robot esperando'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 9ccea27e-81ad-55a0-8308-bdb17040bd53
+		summarizeBy: none
+		sourceColumn: Horas de robot esperando
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas de robot atascado'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 72890042-b3fd-5817-8d42-434ab382bfca
+		summarizeBy: none
+		sourceColumn: Horas de robot atascado
+
+		annotation SummarizationSetBy = User
+
+	partition Registro = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "turnos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Fecha", "Periodo", "Turno", "Robots previstos", "Robots en servicio", "Pedidos", "Horas activas", "Kilómetros", "Horas andando", "Horas cogiendo", "Horas de robot trabajando", "Horas de robot esperando", "Horas de robot atascado"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Fecha", type date}, {"Periodo", Int64.Type}, {"Turno", type text}, {"Robots previstos", Int64.Type}, {"Robots en servicio", Int64.Type}, {"Pedidos", Int64.Type}, {"Horas activas", type number}, {"Kilómetros", type number}, {"Horas andando", type number}, {"Horas cogiendo", type number}, {"Horas de robot trabajando", type number}, {"Horas de robot esperando", type number}, {"Horas de robot atascado", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

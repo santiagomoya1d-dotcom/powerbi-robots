@@ -1,0 +1,71 @@
+/// Por dónde pasan robots, personas y carros en los cinco minutos que se ven en la nave, y el dibujo de cada pasillo en el suelo.
+table Escena
+	isHidden
+	lineageTag: 76fa0ef1-7731-53cb-ae1b-57ca472bcdc4
+
+	column Nave
+		dataType: int64
+		formatString: 0
+		lineageTag: 43a14803-7fae-5ce2-8d01-3f1c2c17d8f7
+		summarizeBy: none
+		sourceColumn: Nave
+
+		annotation SummarizationSetBy = User
+
+	column Tipo
+		dataType: int64
+		formatString: 0
+		lineageTag: fb70820a-1760-5c07-9aaa-81b1852329a5
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = User
+
+	column Número
+		dataType: int64
+		formatString: 0
+		lineageTag: 93a37c53-5507-5432-990d-4eb93f2c2fc0
+		summarizeBy: none
+		sourceColumn: Número
+
+		annotation SummarizationSetBy = User
+
+	column Paso
+		dataType: int64
+		formatString: 0
+		lineageTag: 94c8fd68-39f3-528e-af6b-512a3328fa65
+		summarizeBy: none
+		sourceColumn: Paso
+
+		annotation SummarizationSetBy = User
+
+	column Ruta
+		dataType: string
+		lineageTag: 2321b440-2507-5613-a697-239af9916de1
+		summarizeBy: none
+		sourceColumn: Ruta
+
+		annotation SummarizationSetBy = User
+
+	column Base
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 3a22a40f-c715-58d8-b8dc-cc1ee557ab79
+		summarizeBy: none
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = User
+
+	partition Escena = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "escena.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Nave", "Tipo", "Número", "Paso", "Ruta", "Base"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Nave", Int64.Type}, {"Tipo", Int64.Type}, {"Número", Int64.Type}, {"Paso", Int64.Type}, {"Ruta", type text}, {"Base", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+/// Supuesto: lo que crecen los pedidos cada año, en tanto por ciento.
+table Crecimiento
+	lineageTag: 16869da7-b49d-565c-9008-eeaf1bb5e12e
+
+	column 'Crecimiento al año'
+		dataType: int64
+		formatString: 0 "%"
+		lineageTag: 82514552-227a-58a0-b48a-a95b25079ca4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Crecimiento al año]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Crecimiento = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 0, 20, 1 ), "Crecimiento al año", [Value] )
+

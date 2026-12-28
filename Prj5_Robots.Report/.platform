@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Prj5_Robots"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "91a14afc-268f-5d88-a5eb-b8716edd1264"
+  }
+}

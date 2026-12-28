@@ -1,0 +1,56 @@
+/// Las horas del día, ordenadas desde las seis de la mañana.
+table Hora
+	lineageTag: 28169854-580a-5e65-9910-71ac1d7411bf
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: becdd152-d375-5c61-97ce-7d8ccca84075
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hora]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f4015c3-5e34-5220-b1d4-b5479ffc2776
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = User
+
+	partition Hora = calculated
+		mode: import
+		source =
+				DATATABLE ( "Hora", INTEGER, "Orden", INTEGER, {
+					{ 0, 18 },
+					{ 1, 19 },
+					{ 2, 20 },
+					{ 3, 21 },
+					{ 4, 22 },
+					{ 5, 23 },
+					{ 6, 0 },
+					{ 7, 1 },
+					{ 8, 2 },
+					{ 9, 3 },
+					{ 10, 4 },
+					{ 11, 5 },
+					{ 12, 6 },
+					{ 13, 7 },
+					{ 14, 8 },
+					{ 15, 9 },
+					{ 16, 10 },
+					{ 17, 11 },
+					{ 18, 12 },
+					{ 19, 13 },
+					{ 20, 14 },
+					{ 21, 15 },
+					{ 22, 16 },
+					{ 23, 17 }
+				} )
+

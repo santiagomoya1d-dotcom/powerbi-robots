@@ -1,0 +1,34 @@
+/// Los plazos de la tabla de rentabilidad.
+table Plazos
+	lineageTag: 61415148-e8e0-598f-8218-f399343ef07b
+
+	column Plazo
+		dataType: string
+		lineageTag: 176d3fb5-d423-5de6-bb9b-b0c62f68a539
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Plazo]
+		sortByColumn: Meses
+
+		annotation SummarizationSetBy = User
+
+	column Meses
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 988223a8-55b9-5e9f-aa34-8ed20d1669fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Meses]
+
+		annotation SummarizationSetBy = User
+
+	partition Plazos = calculated
+		mode: import
+		source =
+				DATATABLE ( "Plazo", STRING, "Meses", INTEGER, {
+					{ "1 año", 12 },
+					{ "3 años", 36 },
+					{ "5 años", 60 }
+				} )
+

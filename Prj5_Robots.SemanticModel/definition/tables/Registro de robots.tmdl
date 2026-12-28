@@ -1,0 +1,107 @@
+/// Lo que ha hecho cada robot en cada mes y turno. Datos ficticios.
+table 'Registro de robots'
+	lineageTag: fbed9678-4926-5eac-a17f-b68537f0dcef
+
+	column Periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 53d4686e-d207-5fef-a98b-bc7285aabc4f
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = User
+
+	column Turno
+		dataType: string
+		lineageTag: f6c7da6b-44ad-562d-b3ba-4c7290055405
+		summarizeBy: none
+		sourceColumn: Turno
+
+		annotation SummarizationSetBy = User
+
+	column Robot
+		dataType: int64
+		formatString: 0
+		lineageTag: ef3a4186-0f77-5896-9b2b-29f0ffabf53e
+		summarizeBy: none
+		sourceColumn: Robot
+
+		annotation SummarizationSetBy = User
+
+	column 'Turnos previstos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8eafcf1c-564a-52dd-a8d0-bd1e9f17d104
+		summarizeBy: none
+		sourceColumn: Turnos previstos
+
+		annotation SummarizationSetBy = User
+
+	column 'Turnos en servicio'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bfb62ea-d893-50dd-97f5-d0e8547affc5
+		summarizeBy: none
+		sourceColumn: Turnos en servicio
+
+		annotation SummarizationSetBy = User
+
+	column Pedidos
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5a66b140-a00e-545d-8a2f-fc0488225c45
+		summarizeBy: none
+		sourceColumn: Pedidos
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas trabajando'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: d70baaf3-ab83-5d88-984c-6d2becba0432
+		summarizeBy: none
+		sourceColumn: Horas trabajando
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas esperando'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 102725d6-ac3b-5da1-b8fe-15ef1551ecf7
+		summarizeBy: none
+		sourceColumn: Horas esperando
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas atascado'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 50d1c548-b48a-5733-9385-abafb6f2c7a3
+		summarizeBy: none
+		sourceColumn: Horas atascado
+
+		annotation SummarizationSetBy = User
+
+	column Kilómetros
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1aaca920-8d32-5a3c-bd09-f1ab717d564a
+		summarizeBy: none
+		sourceColumn: Kilómetros
+
+		annotation SummarizationSetBy = User
+
+	partition 'Registro de robots' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "robots.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Periodo", "Turno", "Robot", "Turnos previstos", "Turnos en servicio", "Pedidos", "Horas trabajando", "Horas esperando", "Horas atascado", "Kilómetros"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Periodo", Int64.Type}, {"Turno", type text}, {"Robot", Int64.Type}, {"Turnos previstos", Int64.Type}, {"Turnos en servicio", Int64.Type}, {"Pedidos", type number}, {"Horas trabajando", type number}, {"Horas esperando", type number}, {"Horas atascado", type number}, {"Kilómetros", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+/// Lo que preveía el estudio previo para cada día: pedidos, turnos y robots en la nave.
+table Estudio
+	lineageTag: ce16c4c0-3233-5988-bcd1-a130c201301d
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: da20fc6e-cdaf-52eb-88a0-549abd044863
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e60dca69-260b-5e92-a79c-2db511a5aa59
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = User
+
+	column 'Pedidos previstos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6deceb64-2aa4-5582-80d3-044102a5322f
+		summarizeBy: none
+		sourceColumn: Pedidos previstos
+
+		annotation SummarizationSetBy = User
+
+	column 'Turnos previstos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b70f790-f001-5238-8f02-5bdd0d36649b
+		summarizeBy: none
+		sourceColumn: Turnos previstos
+
+		annotation SummarizationSetBy = User
+
+	column Robots
+		dataType: int64
+		formatString: 0
+		lineageTag: ecca159b-00c0-5fb0-959a-2d9e8f746b5f
+		summarizeBy: none
+		sourceColumn: Robots
+
+		annotation SummarizationSetBy = User
+
+	partition Estudio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "estudio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Fecha", "Periodo", "Pedidos previstos", "Turnos previstos", "Robots"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Fecha", type date}, {"Periodo", Int64.Type}, {"Pedidos previstos", Int64.Type}, {"Turnos previstos", Int64.Type}, {"Robots", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

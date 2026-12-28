@@ -1,0 +1,56 @@
+/// Pedidos que entran cada día y los que se quedan para el siguiente. Datos ficticios.
+table 'Pedidos por día'
+	lineageTag: a39cdeb3-3777-5d4b-831d-de12e1a9382b
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 37c0fa52-4864-5bfd-a4ae-a8211daa4ef7
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e5a49ff-2a36-5925-ad79-1d24eba5bb7f
+		summarizeBy: none
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = User
+
+	column 'Pedidos que entran'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8252df62-3d7f-5c56-a04c-fab53f248a01
+		summarizeBy: none
+		sourceColumn: Pedidos que entran
+
+		annotation SummarizationSetBy = User
+
+	column 'Pedidos que quedan'
+		dataType: int64
+		formatString: 0
+		lineageTag: 955d5413-afba-5f30-b57d-1ed3decd1ec6
+		summarizeBy: none
+		sourceColumn: Pedidos que quedan
+
+		annotation SummarizationSetBy = User
+
+	partition 'Pedidos por día' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "dias.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Fecha", "Periodo", "Pedidos que entran", "Pedidos que quedan"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Fecha", type date}, {"Periodo", Int64.Type}, {"Pedidos que entran", Int64.Type}, {"Pedidos que quedan", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+/// Resultado de poner 20 robots en un almacén: antes y después, horas, coste y rentabilidad. Nave y cifras ficticias.
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "Registro", "Pedidos por día", "Estudio", "Registro de robots", "Atascos", "Curva", "Opciones", "Inversión", "Demanda", "Escena", "Actividad"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Registro
+ref table 'Pedidos por día'
+ref table Estudio
+ref table 'Registro de robots'
+ref table Atascos
+ref table Curva
+ref table Opciones
+ref table Inversión
+ref table Demanda
+ref table Escena
+ref table Actividad
+ref table Calendario
+ref table Turno
+ref table Robot
+ref table Pasillo
+ref table Hora
+ref table Caja
+ref table Comparativa
+ref table Plazos
+ref table Conceptos
+ref table 'Hora de una persona'
+ref table Mantenimiento
+ref table 'Años de vida'
+ref table Crecimiento
+ref table Medidas
+
+ref cultureInfo es-ES
+

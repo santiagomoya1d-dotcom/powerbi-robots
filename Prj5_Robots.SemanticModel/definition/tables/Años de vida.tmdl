@@ -1,0 +1,23 @@
+/// Supuesto: años que duran los robots.
+table 'Años de vida'
+	lineageTag: a64973e8-c7f7-599a-95f5-fdef1e4dacb9
+
+	column Años
+		dataType: int64
+		formatString: 0 "años"
+		lineageTag: c7eef07f-43ef-5f9e-82c5-8ced61f0e352
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Años]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Años de vida' = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 3, 10, 1 ), "Años", [Value] )
+

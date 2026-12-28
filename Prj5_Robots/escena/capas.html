@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+const di = (t) => fetch('/log', { method: 'POST', body: String(t) }); window.onerror = (m, f, l) => { di('ERROR ' + m + ' ' + f + ':' + l).then(() => fetch('/fin', { method: 'POST', body: 'con error' })); }; window.onunhandledrejection = (e) => window.onerror(e.reason?.stack || e.reason, '', 0);
+const trabajo = new URLSearchParams(location.search).get('t'); const m = await import('./capas.js');
+const guarda = async (nombre, c, tipo = 'image/png', q = 0.9) => { const b = await new Promise((r) => c.toBlob(r, tipo, q)); await fetch('/' + nombre, { method: 'POST', body: b }); return b.size; };
+await m[trabajo]({ guarda, di }); await fetch('/fin', { method: 'POST', body: trabajo });
+</script>

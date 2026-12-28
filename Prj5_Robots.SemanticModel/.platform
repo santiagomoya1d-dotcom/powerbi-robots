@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Prj5_Robots"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "55b41130-95ce-50a2-88d8-3f9e3efb4757"
+  }
+}

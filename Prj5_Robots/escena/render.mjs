@@ -1,0 +1,10 @@
+// Lanza Edge sin ventana, le sirve el taller y guarda las imágenes que devuelve
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), pagina = process.argv[2], limite = +(process.argv[3] || 110), T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp' }, t0 = Date.now(), perfil = fs.mkdtempSync(path.join(AQUI, 'perfil-'));
+let edge; const fin = (c) => { edge?.kill(); s.close(); setTimeout(() => { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); process.exit(c); }, 500); };
+const s = http.createServer((q, r) => {
+  const u = new URL(q.url, 'http://x');
+  if (q.method === 'POST') { const b = []; q.on('data', (d) => b.push(d)); q.on('end', () => { const d = Buffer.concat(b); r.end('ok'); if (u.pathname === '/log') console.log(d.toString()); else if (u.pathname === '/fin') { console.log('hecho en', ((Date.now() - t0) / 1000).toFixed(1), 's', d.toString()); fin(0); } else { const f = path.join(AQUI, 'imagenes', path.basename(u.pathname)); fs.writeFileSync(f, d); console.log('  ', path.basename(f), (d.length / 1024).toFixed(0), 'KB'); } }); return; }
+  const f = path.join(AQUI, decodeURIComponent(u.pathname)); if (!f.startsWith(AQUI) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); } r.setHeader('Content-Type', T[path.extname(f)] || 'application/octet-stream'); r.setHeader('Cache-Control', 'no-store'); fs.createReadStream(f).pipe(r);
+}).listen(0, '127.0.0.1', () => { edge = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--disable-extensions', `--user-data-dir=${perfil}`, '--window-size=800,600', `http://127.0.0.1:${s.address().port}/${pagina}`], { stdio: 'ignore' }); });
+setTimeout(() => { console.log('SE ACABÓ EL TIEMPO'); fin(1); }, limite * 1000);

@@ -1,0 +1,40 @@
+{
+  "name": "Robots",
+  "dataColors": ["#005442", "#5DB894", "#6A4C93", "#D0BEE4", "#A9B4B8", "#F8A408", "#E0392E", "#4A555A"],
+  "foreground": "#15211E",
+  "foregroundNeutralSecondary": "#5B676B",
+  "foregroundNeutralTertiary": "#7C888C",
+  "background": "#FFFFFF",
+  "backgroundLight": "#ECF1F2",
+  "backgroundNeutral": "#E0E7E9",
+  "tableAccent": "#005442",
+  "good": "#0DA97A",
+  "neutral": "#F8A408",
+  "bad": "#E0392E",
+  "maximum": "#C92A1E",
+  "center": "#F3A49C",
+  "minimum": "#FDF0EE",
+  "null": "#FFFFFF",
+  "textClasses": {
+    "callout": {"fontSize": 24, "fontFace": "Segoe UI Semibold", "color": "#15211E"},
+    "title": {"fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#15211E"},
+    "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#15211E"},
+    "label": {"fontSize": 11, "fontFace": "Segoe UI", "color": "#15211E"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E0E7E9"}}, "radius": 16, "width": 1}],
+        "dropShadow": [{"show": false}],
+        "visualHeader": [{"show": false}],
+        "title": [{"show": true, "fontColor": {"solid": {"color": "#15211E"}}, "fontSize": 13.5, "fontFamily": "Segoe UI Semibold", "titleWrap": true}],
+        "subTitle": [{"show": false}],
+        "divider": [{"show": false}],
+        "padding": [{"top": 14, "right": 16, "bottom": 12, "left": 18}]
+      }
+    },
+    "lineChart": {"*": {"lineStyles": [{"lineChartType": "linear", "strokeWidth": 2.5}], "legend": [{"position": "Top", "showTitle": false}]}},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#ECF1F2"}}, "transparency": 0}], "outspace": [{"color": {"solid": {"color": "#ECF1F2"}}, "transparency": 0}]}}
+  }
+}

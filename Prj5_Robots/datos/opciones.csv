@@ -1,0 +1,5 @@
+Orden,Opción,Detalle,Tipo,Robots nuevos,Pedidos por hora calculados,Calculados hoy
+1,Abrir una noche a la semana,"Seis personas, ocho horas",Noche,0,424,424
+2,Una persona más por turno,"Siete en vez de seis, mañana y tarde",Persona,0,471.8,424
+3,Cinco robots más,187.375 € de inversión,Robots,5,441.3,424
+4,Diez robots más,374.750 € de inversión,Robots,10,445.9,424

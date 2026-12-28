@@ -1,0 +1,45 @@
+Nave,Segundo,Hora,Tipo,Qué,Detalle
+0,-540,17:51:00,0,7 pedidos en el último minuto,1.003 desde que empezó el turno
+0,-480,17:52:00,0,6 pedidos en el último minuto,1.009 desde que empezó el turno
+0,-420,17:53:00,0,4 pedidos en el último minuto,1.013 desde que empezó el turno
+0,-360,17:54:00,0,5 pedidos en el último minuto,1.018 desde que empezó el turno
+0,-300,17:55:00,0,2 pedidos en el último minuto,1.020 desde que empezó el turno
+0,-240,17:56:00,0,4 pedidos en el último minuto,1.024 desde que empezó el turno
+0,-180,17:57:00,0,6 pedidos en el último minuto,1.030 desde que empezó el turno
+0,-120,17:58:00,0,3 pedidos en el último minuto,1.033 desde que empezó el turno
+0,-60,17:59:00,0,6 pedidos en el último minuto,1.039 desde que empezó el turno
+0,0,18:00:00,0,3 pedidos en el último minuto,1.042 desde que empezó el turno
+0,60,18:01:00,0,3 pedidos en el último minuto,1.045 desde que empezó el turno
+0,120,18:02:00,0,3 pedidos en el último minuto,1.048 desde que empezó el turno
+0,180,18:03:00,0,4 pedidos en el último minuto,1.052 desde que empezó el turno
+0,240,18:04:00,0,6 pedidos en el último minuto,1.058 desde que empezó el turno
+0,300,18:05:00,0,4 pedidos en el último minuto,1.062 desde que empezó el turno
+1,-540,17:51:00,0,10 pedidos en el último minuto,1.609 desde que empezó el turno
+1,-480,17:52:00,0,8 pedidos en el último minuto,1.617 desde que empezó el turno
+1,-420,17:53:00,0,6 pedidos en el último minuto,1.623 desde que empezó el turno
+1,-360,17:54:00,0,7 pedidos en el último minuto,1.630 desde que empezó el turno
+1,-300,17:55:00,0,9 pedidos en el último minuto,1.639 desde que empezó el turno
+1,-240,17:56:00,0,10 pedidos en el último minuto,1.649 desde que empezó el turno
+1,-180,17:57:00,0,5 pedidos en el último minuto,1.654 desde que empezó el turno
+1,-169,17:57:11,2,Atasco en el pasillo D,"3 robots parados: R-16, R-08, R-18"
+1,-155,17:57:25,0,Se despeja el pasillo D,14 segundos parados
+1,-138,17:57:42,2,Atasco en el pasillo D,"4 robots parados: R-19, R-16, R-04, R-18"
+1,-126,17:57:54,0,Se despeja el pasillo D,12 segundos parados
+1,-120,17:58:00,0,7 pedidos en el último minuto,1.661 desde que empezó el turno
+1,-98,17:58:22,2,Atasco en el cruce de los pasillos,"3 robots parados: R-20, R-17, R-03"
+1,-60,17:59:00,0,7 pedidos en el último minuto,1.668 desde que empezó el turno
+1,0,18:00:00,0,7 pedidos en el último minuto,1.675 desde que empezó el turno
+1,60,18:01:00,0,8 pedidos en el último minuto,1.683 desde que empezó el turno
+1,68,18:01:08,2,Atasco en el cruce de los pasillos,"3 robots parados: R-16, R-17, R-14"
+1,79,18:01:19,0,Se despeja el cruce de los pasillos,11 segundos parados
+1,109,18:01:49,2,Atasco en el cruce de los pasillos,"3 robots parados: R-20, R-10, R-11"
+1,113,18:01:53,2,Atasco en el pasillo C,"4 robots parados: R-04, R-14, R-08, R-09"
+1,118,18:01:58,0,Se despeja el cruce de los pasillos,9 segundos parados
+1,120,18:02:00,1,R-01 espera a una persona,Un minuto parado en el pasillo A
+1,120,18:02:00,0,5 pedidos en el último minuto,1.688 desde que empezó el turno
+1,148,18:02:28,2,Atasco en el pasillo C,"3 robots parados: R-04, R-14, R-09"
+1,163,18:02:43,0,Se despeja el pasillo C,15 segundos parados
+1,180,18:03:00,0,6 pedidos en el último minuto,1.694 desde que empezó el turno
+1,213,18:03:33,2,Atasco en el pasillo C,"3 robots parados: R-16, R-05, R-03"
+1,240,18:04:00,0,7 pedidos en el último minuto,1.701 desde que empezó el turno
+1,300,18:05:00,0,6 pedidos en el último minuto,1.707 desde que empezó el turno

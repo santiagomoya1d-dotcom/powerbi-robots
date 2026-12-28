@@ -1,0 +1,50 @@
+/// Las zonas de la nave: seis pasillos, el cruce y los puestos de empaquetado.
+table Pasillo
+	lineageTag: 0ea9d366-2aca-574d-9680-a71c93f12db1
+
+	column Zona
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bb9606fa-f466-58fa-9959-dce02c3f3108
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Zona]
+
+		annotation SummarizationSetBy = User
+
+	column Pasillo
+		dataType: string
+		lineageTag: 3f6b56b3-3d5d-565d-a166-96b72b1c68c7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Pasillo]
+		sortByColumn: Zona
+
+		annotation SummarizationSetBy = User
+
+	column 'Es pasillo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a32770a5-cd23-5417-b309-5c5b86f73166
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Es pasillo]
+
+		annotation SummarizationSetBy = User
+
+	partition Pasillo = calculated
+		mode: import
+		source =
+				DATATABLE ( "Zona", INTEGER, "Pasillo", STRING, "Es pasillo", INTEGER, {
+					{ 0, "A", 1 },
+					{ 1, "B", 1 },
+					{ 2, "C", 1 },
+					{ 3, "D", 1 },
+					{ 4, "E", 1 },
+					{ 5, "F", 1 },
+					{ 6, "Cruce", 0 },
+					{ 7, "Puestos", 0 }
+				} )
+

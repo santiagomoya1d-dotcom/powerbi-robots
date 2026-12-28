@@ -1,0 +1,62 @@
+/// Lo que se presupuestó y lo que se gastó en cada partida, en euros. Supuestos.
+table Inversión
+	lineageTag: e93c60f8-30f2-556c-a3db-6346c3be5884
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b004591-315a-541e-bce7-b375f783dfbf
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Partida
+		dataType: string
+		lineageTag: 9cfb6f03-3095-54fa-9a3f-1ba00041a055
+		summarizeBy: none
+		sourceColumn: Partida
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Presupuesto
+		dataType: int64
+		formatString: 0
+		lineageTag: b7d9eea3-c529-59ba-b0df-05d643c89e4d
+		summarizeBy: none
+		sourceColumn: Presupuesto
+
+		annotation SummarizationSetBy = User
+
+	column Gastado
+		dataType: int64
+		formatString: 0
+		lineageTag: fd3565a6-d5db-5506-9f72-f2230104097b
+		summarizeBy: none
+		sourceColumn: Gastado
+
+		annotation SummarizationSetBy = User
+
+	column Nota
+		dataType: string
+		lineageTag: 129460f3-34fe-54af-828e-84ab4a6b4c0d
+		summarizeBy: none
+		sourceColumn: Nota
+
+		annotation SummarizationSetBy = User
+
+	partition Inversión = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "inversion.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Orden", "Partida", "Presupuesto", "Gastado", "Nota"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Orden", Int64.Type}, {"Partida", type text}, {"Presupuesto", Int64.Type}, {"Gastado", Int64.Type}, {"Nota", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

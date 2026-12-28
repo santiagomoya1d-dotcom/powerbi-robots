@@ -1,0 +1,8 @@
+// Cuánto cuesta la escena animada: fotogramas por segundo y parte de un núcleo que gasta. node rendimiento.mjs
+import { abre } from '../web/navega.mjs'; import { sirve } from '../web/mira.mjs';
+const s = await sirve(), n = await abre(); const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+try { for (const [nom, w, h, dpr, mov, freno, q] of [['escritorio 1920×1080', 1920, 1080, 1, false, 1, ''], ['con el mapa', 1920, 1080, 1, false, 1, 'pag=robots'], ['portátil cuatro veces más lento', 1366, 768, 1, false, 4, ''], ['teléfono (4 veces más lento)', 390, 844, 2, true, 4, '']]) {
+  const p = await n.pagina(w, h, dpr, mov); if (freno > 1) await p.q('Emulation.setCPUThrottlingRate', { rate: freno }); const t0 = Date.now(); await p.ve(s.url + 'panel.html?' + q); await p.hasta('window.listo===1', 40000); const carga = Date.now() - t0; await espera(1500);
+  await p.di(`(() => { const v = window.panel.vista; window.cu = 0; window.ms = []; const f = v.evaluate.bind(v); v.evaluate = async (...a) => { const t = performance.now(); const r = await f(...a); window.ms.push(performance.now() - t); window.cu++; return r; }; })()`); const a = await p.mide(), t1 = Date.now(); await espera(8000); const b = await p.mide(), seg = (Date.now() - t1) / 1000, r = await p.di(`(() => { const l = window.ms.slice().sort((x, y) => x - y); return [window.cu, l[l.length >> 1], l[Math.floor(l.length * .95)]]; })()`);
+  console.log(nom.padEnd(34), `carga ${(carga / 1000).toFixed(1)} s · ${(r[0] / seg).toFixed(0)} fotogramas/s · ${r[1].toFixed(1)} ms por fotograma (95 %: ${r[2].toFixed(1)}) · ${(100 * (b.TaskDuration - a.TaskDuration) / seg).toFixed(0)} % de un núcleo · memoria ${(b.JSHeapUsedSize / 1048576).toFixed(0)} MB`); }
+} finally { await n.cierra(); s.cierra(); }

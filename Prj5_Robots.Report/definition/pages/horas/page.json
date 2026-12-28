@@ -1,0 +1,415 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "horas",
+  "displayName": "Horas",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ahorradas",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "cambio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "horaPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "kpiAhorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "kpiKm",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "kpiMismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "kpiRobots",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "mesAMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "mismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "porTurno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ahorradas",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "ahorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "cambio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "kpiAhorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "kpiKm",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "kpiMismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "kpiRobots",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "mesAMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "mismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "porTurno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaPersona",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "ahorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "mesAMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "mismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "ahorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "cambio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "horaPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "kpiAhorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "kpiKm",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "kpiMismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "kpiRobots",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "mismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "porTurno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mesAMes",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "ahorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "cambio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "horaPersona",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "kpiAhorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "kpiHoras",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "kpiKm",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "kpiMismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "kpiRobots",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "mesAMes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "porTurno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mismoDia",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "ahorradas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "kpiMismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "mismoDia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porTurno",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "turno",
+      "target": "ahorradas",
+      "type": "NoFilter"
+    }
+  ]
+}

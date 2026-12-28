@@ -1,0 +1,6 @@
+/// Carpeta con los CSV. Si mueves el proyecto, cámbiala en Transformar datos → Editar parámetros.
+expression CarpetaDatos = "D:\PBIP Robots\Prj5_Robots\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f1dd5b5b-c1d0-54c6-b347-18a21e81d0f7
+
+	annotation PBI_ResultType = Text
+

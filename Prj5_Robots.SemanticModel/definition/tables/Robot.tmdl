@@ -1,0 +1,61 @@
+/// Los 20 robots.
+table Robot
+	lineageTag: e754e3ef-6eed-5bcf-958c-be9cca7a5f66
+
+	column Robot
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ad159f0e-d22e-5051-95ba-72d75983ce4c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Robot]
+
+		annotation SummarizationSetBy = User
+
+	column Nombre
+		dataType: string
+		lineageTag: e72bc5b4-ff04-55df-afac-37cf443adf29
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nombre]
+		sortByColumn: Robot
+
+		annotation SummarizationSetBy = User
+
+	column Corto
+		dataType: string
+		lineageTag: 83668e6e-7c1a-56d8-811c-a2baaf0f1097
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Corto]
+		sortByColumn: Robot
+
+		annotation SummarizationSetBy = User
+
+	partition Robot = calculated
+		mode: import
+		source =
+				DATATABLE ( "Robot", INTEGER, "Nombre", STRING, "Corto", STRING, {
+					{ 1, "R-01", "01" },
+					{ 2, "R-02", "02" },
+					{ 3, "R-03", "03" },
+					{ 4, "R-04", "04" },
+					{ 5, "R-05", "05" },
+					{ 6, "R-06", "06" },
+					{ 7, "R-07", "07" },
+					{ 8, "R-08", "08" },
+					{ 9, "R-09", "09" },
+					{ 10, "R-10", "10" },
+					{ 11, "R-11", "11" },
+					{ 12, "R-12", "12" },
+					{ 13, "R-13", "13" },
+					{ 14, "R-14", "14" },
+					{ 15, "R-15", "15" },
+					{ 16, "R-16", "16" },
+					{ 17, "R-17", "17" },
+					{ 18, "R-18", "18" },
+					{ 19, "R-19", "19" },
+					{ 20, "R-20", "20" }
+				} )
+

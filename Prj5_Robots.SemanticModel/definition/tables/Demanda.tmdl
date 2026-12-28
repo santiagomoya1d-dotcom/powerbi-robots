@@ -1,0 +1,55 @@
+/// Pedidos por día laborable que se esperan cada mes, antes de aplicar el crecimiento elegido.
+table Demanda
+	lineageTag: e1d3bb6d-11f3-5517-95bd-aa0e521019f0
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 91ebc2a2-bb21-5005-a584-215fd2c474fc
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Meses
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fdeb761-635d-54d6-9448-1157ad69d13a
+		summarizeBy: none
+		sourceColumn: Meses
+
+		annotation SummarizationSetBy = User
+
+	column 'Pedidos al día'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cd1ae195-32e8-5c2b-b8b8-8acbc1e5c1f7
+		summarizeBy: none
+		sourceColumn: Pedidos al día
+
+		annotation SummarizationSetBy = User
+
+	column Campaña
+		dataType: int64
+		formatString: 0
+		lineageTag: 5006e910-3ac8-5b2c-8732-3632306825a8
+		summarizeBy: none
+		sourceColumn: Campaña
+
+		annotation SummarizationSetBy = User
+
+	partition Demanda = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "demanda.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Fecha", "Meses", "Pedidos al día", "Campaña"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Fecha", type date}, {"Meses", Int64.Type}, {"Pedidos al día", type number}, {"Campaña", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

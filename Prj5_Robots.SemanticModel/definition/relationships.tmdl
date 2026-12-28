@@ -1,0 +1,48 @@
+relationship a2d345a2-83ee-52eb-97b3-766bf8d9858d
+	fromColumn: Registro.Periodo
+	toColumn: Calendario.Periodo
+
+relationship 15e78976-2635-504d-a4a2-61664dc35063
+	fromColumn: 'Pedidos por día'.Periodo
+	toColumn: Calendario.Periodo
+
+relationship 3e21ce35-efb1-51f0-a790-5926e5fcefe2
+	fromColumn: Estudio.Periodo
+	toColumn: Calendario.Periodo
+
+relationship 029d15b3-87d0-53ce-913c-fe297addb3e7
+	fromColumn: 'Registro de robots'.Periodo
+	toColumn: Calendario.Periodo
+
+relationship 7ce6c3c4-2a4f-5f48-8770-56aaa162bf69
+	fromColumn: Atascos.Periodo
+	toColumn: Calendario.Periodo
+
+relationship f233a50e-5413-5e8a-9e0c-5f8960903be2
+	fromColumn: Registro.Turno
+	toColumn: Turno.Turno
+
+relationship f56ee6c7-94b2-5acb-b003-70f200183f71
+	fromColumn: 'Registro de robots'.Turno
+	toColumn: Turno.Turno
+
+relationship f1915b35-1392-5f02-a0e4-de6cb3e6d829
+	fromColumn: Atascos.Turno
+	toColumn: Turno.Turno
+
+relationship 3c468c22-2e13-5941-9631-7fc7e258474f
+	fromColumn: 'Registro de robots'.Robot
+	toColumn: Robot.Robot
+
+relationship 449d0c7b-d8e0-590d-a2fe-e3c647c8bb00
+	fromColumn: Atascos.Zona
+	toColumn: Pasillo.Zona
+
+relationship 146f79fd-8bf4-52c4-88bb-d0f2873c5090
+	fromColumn: Atascos.Hora
+	toColumn: Hora.Hora
+
+relationship 3e341009-cdab-5d1d-a656-cf38b744af98
+	fromColumn: Estudio.Robots
+	toColumn: Curva.Robots
+

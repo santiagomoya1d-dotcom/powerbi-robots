@@ -1,0 +1,79 @@
+/// Formas de sacar más pedidos y lo que calcula la simulación para cada una.
+table Opciones
+	lineageTag: dff05012-ad61-52c4-8b22-dedb280942f2
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c75752fd-b0dd-50a6-9dca-da46b18027ce
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Opción
+		dataType: string
+		lineageTag: 3fffccf8-0820-5b8b-9b0a-87ab2be0f336
+		summarizeBy: none
+		sourceColumn: Opción
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Detalle
+		dataType: string
+		lineageTag: dd8d7448-219f-594e-8b3e-9c2cbeedbfcb
+		summarizeBy: none
+		sourceColumn: Detalle
+
+		annotation SummarizationSetBy = User
+
+	column Tipo
+		dataType: string
+		lineageTag: d8551987-aeb2-56f5-89f6-f379b1407944
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = User
+
+	column 'Robots nuevos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e9553ba-b882-5fc5-82cd-500a81130d5a
+		summarizeBy: none
+		sourceColumn: Robots nuevos
+
+		annotation SummarizationSetBy = User
+
+	column 'Pedidos por hora calculados'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 221378c4-8d06-5a7e-925f-31335971cb3e
+		summarizeBy: none
+		sourceColumn: Pedidos por hora calculados
+
+		annotation SummarizationSetBy = User
+
+	column 'Calculados hoy'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 66a8358d-aea6-5510-8a5a-407f9220388c
+		summarizeBy: none
+		sourceColumn: Calculados hoy
+
+		annotation SummarizationSetBy = User
+
+	partition Opciones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "opciones.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Huecos = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, {"Orden", "Opción", "Detalle", "Tipo", "Robots nuevos", "Pedidos por hora calculados", "Calculados hoy"}),
+				    Tipos = Table.TransformColumnTypes(Huecos, {{"Orden", Int64.Type}, {"Opción", type text}, {"Detalle", type text}, {"Tipo", type text}, {"Robots nuevos", Int64.Type}, {"Pedidos por hora calculados", type number}, {"Calculados hoy", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

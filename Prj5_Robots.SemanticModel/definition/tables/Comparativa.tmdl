@@ -1,0 +1,37 @@
+/// Las filas de la tabla que compara el estudio con lo ocurrido.
+table Comparativa
+	lineageTag: 6c728d27-c923-53e4-9f6a-8a9e87cea71e
+
+	column Indicador
+		dataType: string
+		lineageTag: f4eac467-a208-5718-88b4-6c464578e5f1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Indicador]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32fff02f-c54b-500d-b8e4-63e2a0bc3562
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = User
+
+	partition Comparativa = calculated
+		mode: import
+		source =
+				DATATABLE ( "Indicador", STRING, "Orden", INTEGER, {
+					{ "Pedidos por hora", 1 },
+					{ "Horas de persona", 2 },
+					{ "Coste por pedido", 3 },
+					{ "Inversión", 4 },
+					{ "Ahorro neto al mes", 5 },
+					{ "Se recupera", 6 }
+				} )
+

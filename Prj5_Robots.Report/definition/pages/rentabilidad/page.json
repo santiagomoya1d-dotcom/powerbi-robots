@@ -1,0 +1,460 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "rentabilidad",
+  "displayName": "Rentabilidad",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "dinero",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "kpiAhorro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "kpiCinco",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "kpiCuando",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "kpiHasta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "kpiInversion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "opciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "partidas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "plazos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "porQue20",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dinero",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "dinero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "kpiAhorro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "kpiCinco",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "kpiCuando",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "kpiHasta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "kpiInversion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "partidas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "plazos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "porQue20",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "opciones",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "dinero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "kpiAhorro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "kpiCinco",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "kpiCuando",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "kpiHasta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "kpiInversion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "opciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "plazos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "porQue20",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "partidas",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "dinero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "kpiAhorro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "kpiCinco",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "kpiCuando",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "kpiHasta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "kpiInversion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "opciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "partidas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "porQue20",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "plazos",
+      "target": "vida",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "crece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "dinero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "kpiAhorro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "kpiCinco",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "kpiCuando",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "kpiHasta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "kpiInversion",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "mantiene",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "opciones",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "partidas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "plazos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "precio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porQue20",
+      "target": "vida",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "robots",
+  "displayName": "Robots",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#ECF1F2'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "atascos",
+      "target": "actividad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "fichaRobot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "horaRobot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "kpiRobotPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "kpiServicio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "pasillo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "porRobot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "robot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "atascos",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "actividad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "atascos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "pasillo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "porRobot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "robot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "escena",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "actividad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "atascos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "cabecera",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "escena",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "fichaRobot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "kpiRobotPedidos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "kpiServicio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "pasillo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "porRobot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "robot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "horaRobot",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "actividad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "atascos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "barra",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "datosTexto",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "mes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "pasillo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "robot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "porRobot",
+      "target": "turno",
+      "type": "NoFilter"
+    },
+    {
+      "source": "robot",
+      "target": "porRobot",
+      "type": "NoFilter"
+    }
+  ]
+}

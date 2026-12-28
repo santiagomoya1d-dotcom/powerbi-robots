@@ -1,0 +1,688 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "actividad",
+  "position": {
+    "x": 1316,
+    "y": 472,
+    "z": 1211,
+    "width": 580,
+    "height": 332,
+    "tabOrder": 1211
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actividad"
+                    }
+                  },
+                  "Property": "Segundo"
+                }
+              },
+              "queryRef": "Actividad.Segundo",
+              "nativeQueryRef": "Segundo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actividad"
+                    }
+                  },
+                  "Property": "Hora"
+                }
+              },
+              "queryRef": "Actividad.Hora",
+              "nativeQueryRef": "Hora"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actividad"
+                    }
+                  },
+                  "Property": "Tipo"
+                }
+              },
+              "queryRef": "Actividad.Tipo",
+              "nativeQueryRef": "Tipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actividad"
+                    }
+                  },
+                  "Property": "Qué"
+                }
+              },
+              "queryRef": "Actividad.Qué",
+              "nativeQueryRef": "Qué"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Actividad"
+                    }
+                  },
+                  "Property": "Detalle"
+                }
+              },
+              "queryRef": "Actividad.Detalle",
+              "nativeQueryRef": "Detalle"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vega'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega/v6.json\",\"description\":\"Los últimos sucesos de la nave, del más nuevo al más antiguo. Datos ficticios, de una simulación.\",\"background\":\"#FFFFFF\",\"padding\":0,\"autosize\":\"none\",\"width\":{\"signal\":\"denebContainer.width\"},\"height\":{\"signal\":\"denebContainer.height\"},\"signals\":[{\"name\":\"ancho\",\"update\":\"denebContainer.width\"},{\"name\":\"alto\",\"update\":\"denebContainer.height\"},{\"name\":\"movil\",\"update\":\"ancho < 420\"},{\"name\":\"filas\",\"update\":\"clamp(floor(alto / (movil ? 58 : 50)), 3, 7)\"},{\"name\":\"paso\",\"update\":\"alto / filas\"},{\"name\":\"reloj\",\"init\":\"now()\",\"on\":[{\"events\":{\"type\":\"timer\",\"throttle\":250},\"update\":\"now()\"}]},{\"name\":\"ts\",\"update\":\"min((reloj / 1000) % 64, 60 - 0.001) * 5\"}],\"data\":[{\"name\":\"dataset\"},{\"name\":\"visto\",\"source\":\"dataset\",\"transform\":[{\"type\":\"filter\",\"expr\":\"datum.Segundo <= ts\"},{\"type\":\"window\",\"sort\":{\"field\":\"Segundo\",\"order\":\"descending\"},\"ops\":[\"row_number\"],\"as\":[\"i\"]},{\"type\":\"filter\",\"expr\":\"datum.i <= filas\"}]}],\"marks\":[{\"type\":\"rule\",\"from\":{\"data\":\"visto\"},\"encode\":{\"update\":{\"x\":{\"value\":8},\"x2\":{\"value\":8},\"y\":{\"signal\":\"(datum.i - 1) * paso + 20\"},\"y2\":{\"signal\":\"(datum.i - 1) * paso + paso + 2\"},\"stroke\":{\"value\":\"#DCE3E5\"},\"strokeWidth\":{\"value\":1.5},\"opacity\":{\"signal\":\"datum.i < filas ? 1 : 0\"}}}},{\"type\":\"symbol\",\"from\":{\"data\":\"visto\"},\"encode\":{\"update\":{\"x\":{\"value\":8},\"y\":{\"signal\":\"(datum.i - 1) * paso + 11\"},\"size\":{\"value\":100},\"fill\":{\"signal\":\"[\\\"#0DA97A\\\", \\\"#F8A408\\\", \\\"#E0392E\\\"][datum.Tipo]\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"visto\"},\"encode\":{\"enter\":{\"font\":{\"value\":\"Segoe UI\"},\"baseline\":{\"value\":\"middle\"}},\"update\":{\"x\":{\"signal\":\"movil ? 24 : 26\"},\"y\":{\"signal\":\"(datum.i - 1) * paso + (movil ? 26 : 11)\"},\"align\":{\"signal\":\"movil ? ''left'' : ''left''\"},\"text\":{\"signal\":\"datum[''Qué'']\"},\"fontSize\":{\"signal\":\"movil ? 14.0 : 15.5\"},\"fontWeight\":{\"value\":600},\"fill\":{\"value\":\"#15211E\"},\"limit\":{\"signal\":\"movil ? ancho - 26 : ancho - 104\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"visto\"},\"encode\":{\"enter\":{\"font\":{\"value\":\"Segoe UI\"},\"baseline\":{\"value\":\"middle\"}},\"update\":{\"x\":{\"signal\":\"movil ? 24 : 26\"},\"y\":{\"signal\":\"(datum.i - 1) * paso + (movil ? 43 : 32)\"},\"align\":{\"signal\":\"movil ? ''left'' : ''left''\"},\"text\":{\"signal\":\"datum[''Detalle'']\"},\"fontSize\":{\"signal\":\"movil ? 13.5 : 15\"},\"fontWeight\":{\"value\":400},\"fill\":{\"value\":\"#5B676B\"},\"limit\":{\"signal\":\"movil ? ancho - 26 : ancho - 30\"}}}},{\"type\":\"text\",\"from\":{\"data\":\"visto\"},\"encode\":{\"enter\":{\"font\":{\"value\":\"Segoe UI\"},\"baseline\":{\"value\":\"middle\"}},\"update\":{\"x\":{\"signal\":\"movil ? 24 : ancho - 2\"},\"y\":{\"signal\":\"(datum.i - 1) * paso + (movil ? 9 : 11)\"},\"align\":{\"signal\":\"movil ? ''left'' : ''right''\"},\"text\":{\"signal\":\"datum[''Hora'']\"},\"fontSize\":{\"signal\":\"movil ? 13.5 : 15\"},\"fontWeight\":{\"value\":400},\"fill\":{\"value\":\"#5B676B\"},\"limit\":{\"signal\":\"movil ? ancho - 26 : 90\"}}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'canvas'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "enableIncrementalDataUpdates": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "332D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "580D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"Segundo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Hora\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Tipo\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Qué\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"Detalle\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E0E7E9'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A2A24'"
+                    }
+                  }
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90L"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qué va pasando en la nave'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#15211E'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13.5D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'11 de noviembre de 2026'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5B676B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lo último que ha pasado en la nave, a la vez que en la imagen'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "customizeSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "verticalSpacing": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "spaceBelowTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "spaceAboveSubtitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "spaceBelowSubTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "spaceBelowTitleArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "spaceAboveDivider": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "actividad2026",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Actividad"
+              }
+            },
+            "Property": "Nave"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Actividad",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "Nave"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "1L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}
